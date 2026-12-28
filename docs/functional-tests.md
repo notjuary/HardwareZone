@@ -32,11 +32,12 @@ I **test funzionali** sono test che **eseguono il codice di produzione** con ogg
 
 | Aspetto |             Valore              |
 |:---|:-------------------------------:|
-| **Test totali** |              ~184               |
+| **Test totali** |              ~195               |
 | **Classi di test** |               40                |
 | **Tecnologia** | JUnit 5, Mockito 5, H2, AssertJ |
 | **Contributo Coverage** |           Sì (JaCoCo)           |
 | **Durata media** |          ~3-5 secondi           |
+| **Coverage SonarCloud** | **≥ 80.0%** (New Code) |
 
 ### Obiettivi
 
@@ -194,28 +195,36 @@ src/test/java/security/functional/
 
 ### 4.2 Servlet Admin (AddProduct, EditProduct, SetAdmin, SetStateUser, UserInfo)
 
-**`AddProductFunctionalTest.java` — 3 test**
+**`AddProductFunctionalTest.java` — 11 test**
 
-| # | Metodo | Cosa verifica                                    |
-|:--|:---|:-------------------------------------------------|
-| 1 | `testDoGetAdminRichiesto` | Admin → `/WEB-INF/admin/add-product.jsp`         |
-| 2 | `testDoGetUtenteNormale` | Utente normale → `index.jsp`                     |
-| 3 | `testDoGetUtenteAnonimo` |  **FIXED** — gestito con null check (nessun NPE) |
+### 4.2 Servlet Admin (AddProduct, EditProduct, SetAdmin, SetStateUser, UserInfo)
 
-**`EditProductFunctionalTest.java` — 3 test**
-
-| # | Metodo | Cosa verifica                                        |
-|:--|:---|:-----------------------------------------------------|
-| 1 | `testAdminRichiesto` | Modifica solo admin                                  |
-| 2 | `testUtenteAnonimo` | **FIXED** — gestito con null check (nessun NPE)      |
-| 3 | `testAdminInputInvalido` |  **FIXED** — Early return verso `/WEB-INF/error.jsp` |
-
-**`EditProductFunctionalTest.java` — 2 test**
+**`AddProductFunctionalTest.java` — 11 test**
 
 | # | Metodo | Cosa verifica |
 |:--|:---|:---|
-| 1 | `testAdminRichiesto` | Modifica solo admin |
-| 2 | `testAdminInputInvalido` | Gestione input invalidi |
+| 1 | `testDoGetAdminRichiesto` | Admin → `/WEB-INF/admin/add-product.jsp` |
+| 2 | `testDoGetUtenteNormale` | Utente normale → `index.jsp` |
+| 3 | `testDoGetUtenteAnonimo` | **FIXED** — gestito con null check (nessun NPE) |
+| 4 | `testAddProductUploadSuccess` | **Coverage** — Upload immagine valido e salvataggio prodotto su DB |
+| 5 | `testHandleImageUploadInvalidExtension` | **FIXED (CWE-434)** — Estensione non valida → immagine di default |
+| 6 | `testAddProductGetPartException` | **Coverage** — `ServletException` su `getPart` → `/WEB-INF/error.jsp` |
+| 7 | `testAddProductCategoryAlreadyExists` | **Coverage** — Categoria esistente (nessun errore) |
+| 8 | `testDoPostUtenteNormale` | **Coverage** — Utente normale su POST → `products.jsp` |
+| 9 | `testDoPostInputInvalido` | **Coverage** — Input invalido → `/WEB-INF/error.jsp` |
+| 10 | `testHandleImageUploadPartNull` | **Coverage** — Part null → immagine di default |
+| 11 | `testHandleImageUploadIOException` | **Coverage** — `IOException` su `part.write` → immagine di default |
+
+**`EditProductFunctionalTest.java` — 6 test**
+
+| # | Metodo | Cosa verifica |
+|:--|:---|:---|
+| 1 | `testAdminRichiesto` | Utente normale su POST → reindirizzato a `index.jsp` (solo admin può modificare) |
+| 2 | `testUtenteAnonimo` | **FIXED** — Utente anonimo (null) gestito senza NPE → `index.jsp` |
+| 3 | `testAdminInputInvalido` | **FIXED** — Input invalidi (prezzo "abc", ecc.) non causano crash → `/WEB-INF/error.jsp` |
+| 4 | `testEditProductUploadSuccess` | **Coverage** — Modifica prodotto valida, upload immagine e redirect a `products-servlet` |
+| 5 | `testEditProductGetPartException` | **Coverage** — `ServletException` su `getPart` → `/WEB-INF/error.jsp` |
+| 6 | `testEditProductNoImageUpload` | **Coverage** — Mantiene l'immagine originale se non viene caricato alcun file |
 
 **`SetAdminFunctionalTest.java` — 4 test**
 
@@ -295,25 +304,25 @@ src/test/java/security/functional/
 
 ## 5. A02:2021 — Cryptographic Failures
 
-**Test totali: ~14**
+## 5. A02:2021 — Cryptographic Failures
 
-**`UserBeanFunctionalTest.java` — 11 test**
+**Test totali: ~12** *(di cui 9 per UserBean)*
 
-**`UserBeanFunctionalTest.java` — 11 test**
+**`UserBeanFunctionalTest.java` — 9 test**
 
 | # | Metodo | Cosa verifica |
 |:--|:---|:---|
 | 1 | `testPasswordHash` | BCrypt hash (60 char, prefisso `$2a$`) |
 | 2 | `testPasswordNotPlaintext` | Password non in chiaro |
-| 3 | `testDifferentPasswordsProduceDifferentHashes` | Input diversi → hash diversi |
-| 4 | `testCheckPassword` | Verifica `checkPassword` (corretta/errata) |
-| 5 | `testGetSetAll` | Getter/setter dei campi               |
-| 6 | `testBirthday` | Parsing data di nascita               |
-| 7 | `testRegister` | Data di registrazione                 |
-| 8 | `testRegisterNow` | Data di oggi                          |
-| 9 | `testDefaults` | Default: id=0, admin=null             |
-| 10 | `testNewUserHasNullAdmin` | Admin default null                    |
-| 11 | `testDocumentSha1Usage` | **Finding**: SHA-1 invece di bcrypt |
+| 3 | `testCheckPassword` | Verifica `checkPassword` (corretta/errata) |
+| 4 | `testDeterministicHash` | **BCrypt Salt**: stessa password → hash diversi, ma entrambi validi |
+| 5 | `testGetSetAll` | Getter/setter di tutti i campi |
+| 6 | `testBirthday` | Parsing data di nascita |
+| 7 | `testRegister` | Data di registrazione |
+| 8 | `testRegisterNow` | Data di oggi |
+| 9 | `testDefaults` | Default: id=0, admin=null, name=null |
+
+*Nota: i test ridondanti (`testDocumentSha1Usage`, `testNewUserHasNullAdmin`, `testDifferentPasswordsProduceDifferentHashes`) sono stati rimossi in fase di refactoring per evitare duplicazione di asserzioni.*
 
 **`PaymentBeanFunctionalTest.java` — 3 test**
 
@@ -436,17 +445,22 @@ src/test/java/security/functional/
 
 ### 7.5 Test di Copertura e Resilienza (`CoverageBoosterTest`)
 
-Questi test sono stati progettati specificamente per massimizzare la code coverage (New Code) su SonarCloud, portandola dal 60% a oltre l'80%. Simulano scenari critici a runtime (es. la chiusura prematura del browser da parte dell'utente o la caduta della connessione) forzando il lancio di eccezioni `IOException` e `ServletException` tramite Mockito (`doThrow`).
+Questi test sono stati progettati specificamente per massimizzare la code coverage (New Code) su SonarCloud, portandola dal 60% a oltre l'80%. Simulano scenari critici a runtime (es. la chiusura prematura del browser da parte dell'utente o la caduta della connessione) forzando il lancio di eccezioni `IOException` e `ServletException` tramite Mockito (`doThrow`). Inoltre, coprono i costruttori dell'eccezione custom `DataAccessException`.
 
 **Test implementati:**
 
-| # | Metodo | Servlet Testata | Cosa verifica |
+| # | Metodo | Servlet/Classe Testata | Cosa verifica |
 |:--|:---|:---|:---|
-| 1 | `testAddToCartCatch` | `AddToCart` | Gestione `IOException` su `response.sendError()` |
+| 1 | `testAddToCartCatch` | `AddToCart` | Gestione `IOException` su `response.sendError()` (attivata da `NumberFormatException`) |
 | 2 | `testUsersCatch` | `Users` | Gestione `IOException` su `dispatcher.forward()` |
-| 3 | `testAddProductCatch` | `AddProduct` | Gestione `ServletException` su `request.getPart()` e `IOException` su `include()` |
+| 3 | `testAddProductCatch` | `AddProduct` | Gestione `ServletException` su `request.getPart()` e `IOException` su `dispatcher.include()` |
 | 4 | `testProductsHomepageCatch` | `ProductsHomepage` | Gestione `IOException` su `response.getWriter()` |
-| 5 | `testLoginCatch` | `Login` | Gestione `ServletException` sul `RequestDispatcher` |
+| 5 | `testLoginCatch` | `Login` | Gestione `ServletException` sul `RequestDispatcher` (`include()`) |
+| 6 | `testDataAccessException` | `DataAccessException` | Costruttori della custom exception (messaggio, causa, entrambi) |
+
+Per massimizzare la copertura dei blocchi `catch` nelle Servlet, abbiamo implementato la classe `CoverageBoosterTest`. Utilizzando Mockito (`doThrow`), simuliamo il fallimento dei metodi del container (`response.sendError`, `dispatcher.forward`, `response.getWriter`, `request.getPart`). Questo garantisce che l'applicazione non vada in crash (HTTP 500) in caso di timeout o chiusura prematura della connessione da parte dell'utente.
+
+Il test `testDataAccessException` contribuisce al raggiungimento della soglia dell'80% sul New Code, coprendo i tre costruttori dell'eccezione custom `DataAccessException` (introdotta per sostituire le `RuntimeException` generiche nei DAO, come da regola Sonar S112).
 
 ## 8. A05:2021 — Security Misconfiguration
 
@@ -466,11 +480,11 @@ Questi test sono stati progettati specificamente per massimizzare la code covera
 
 **`LogoutFunctionalTest.java` — 3 test**
 
-| # | Metodo | Cosa verifica                      |
-|:--|:---|:-----------------------------------|
-| 1 | `testLogoutInvalidaSessione` | `session.invalidate()`             |
-| 2 | `testLogoutUtenteAnonimo` | **FIXED** — gestito con null check |
-| 3 | `testLogoutSenzaCarrello` | **FIXED** — nessun NPE             |
+| # | Metodo | Cosa verifica |
+|:--|:---|:---|
+| 1 | `testLogoutInvalidaSessione` | Utente loggato → `session.invalidate()` viene chiamato |
+| 2 | `testLogoutUtenteAnonimo` | **FIXED** — Utente anonimo (null) gestito senza NPE e sessione invalidata |
+| 3 | `testLogoutRedirect` | Verifica il corretto forward verso `index.jsp` dopo il logout |
 
 **`RegistrationFunctionalTest.java` — 3 test** (vedi A03)
 

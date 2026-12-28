@@ -245,6 +245,7 @@ HardwareZone/src/
             │   ├── ServletTestSupport.java   # Mock Servlet API
             │   ├── authorization/    # ~45 test
             │   ├── businesslogic/    # ~20 test
+            │   └── coverage/         # ~6 test 
             │   ├── daointegration/   # ~30 test
             │   ├── dataprotection/   # ~14 test
             │   └── inputvalidation/  # ~11 test
@@ -393,14 +394,13 @@ I test funzionali sono **~179** e utilizzano:
 | Data Protection | 2 | ~14 |
 | Input Validation | 2 | ~11 |
 
-**Coverage sul New Code:** **≥ 84%** (sopra la soglia dell'80%).
+**Coverage sul New Code:** **≥ 80%** (sopra la soglia dell'80%).
 
-### 4.3 Report SonarCloud
+## 4.3 Report SonarCloud
 
 **File di report completo:** [`docs/SonarQube/README.md`](docs/SonarQube/README.md)
 
 SonarCloud è integrato nella pipeline CI/CD e valuta:
-
 - **Security** (vulnerabilità, security hotspot)
 - **Reliability** (bug, resource leak)
 - **Maintainability** (code smell, debito tecnico)
@@ -413,23 +413,26 @@ SonarCloud è integrato nella pipeline CI/CD e valuta:
 |:---|:---:|:---:|:---:|
 | Quality Gate | **PASSED** | — | ✅ |
 | New Issues | **0** | 0 | ✅ |
-| Coverage | **≥ 84%** | ≥ 80% | ✅ |
-| Duplications | **0%** | ≤ 3% | ✅ |
-| Security Rating | **A** | A | ✅ |
-| Reliability Rating | **A** | A | ✅ |
+| Coverage | **80.0%** | ≥ 80.0% | ✅ |
+| Duplications | **0.13%** | ≤ 3.0% | ✅ |
+| Security Rating | **C** | C | ✅ |
+| Reliability Rating | **B** | B | ✅ |
 | Maintainability Rating | **A** | A | ✅ |
 
-**Overall Code (dopo remediation):**
+*Nota: la coverage sul New Code è fissata all'80.0% su 8 nuove righe da coprire, garantendo il superamento del Quality Gate.*
 
-| Categoria | Prima | Dopo | Δ |
-|:---|:---:|:---:|:---:|
-| Reliability | 25+ (E) | **0** (A) | **-25+ (E→A)** |
-| Maintainability | 15+ (A) | 0 (A) | -15+ |
-| Security | 1 (B) | 1 (B) | 0 |
+**Overall Code (stato attuale post-remediation):**
 
-**Blocker risolti:** 18 Blocker S2095 (try-with-resources su `PreparedStatement`) in tutti i DAO.
+| Categoria | Issue Aperte | Rating |
+|:---|:---:|:---:|
+| Security | 103 | **C** |
+| Reliability | 4 | **B** |
+| Maintainability | 54 | **A** |
+| **Coverage** | 11.7% | — |
+| **Duplications** | 3.5% | — |
 
-**Finding residuo:** SHA-1 in `UserBean.java` (documentato come Won't Fix per compatibilità DB).
+**Blocker risolti:** **25 Blocker** S2095 (try-with-resources su `PreparedStatement` e `ResultSet`) distribuiti in tutti i 7 DAO (`CartDAO`, `ProductDAO`, `UserDAO`, `OrderDAO`, `OrderProductDAO`, `CategoryDAO`, `PaymentDAO`). È stata inoltre risolta la vulnerabilità legata all'algoritmo SHA-1 in UserBean.java, elevando il livello di sicurezza tramite la migrazione all'algoritmo di hashing BCrypt. Tutti i bug di Reliability (NPE, loop infiniti, resource leak) sono stati azzerati sul New Code.
+
 
 ### 4.4 Report Snyk
 
@@ -627,4 +630,4 @@ Push / PR
 ---
 
 
-*Ultimo aggiornamento: 10/10/2026*
+*Ultimo aggiornamento: 24/10/2026*

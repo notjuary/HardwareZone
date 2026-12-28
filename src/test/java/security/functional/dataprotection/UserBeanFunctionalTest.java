@@ -68,16 +68,6 @@ class UserBeanFunctionalTest {
         assertThat(user2.checkPassword("SamePassword")).isTrue();
     }
 
-    @Test
-    @DisplayName("Password diverse producono hash diversi")
-    void testDifferentPasswordsProduceDifferentHashes() {
-        UserBean u1 = new UserBean();
-        UserBean u2 = new UserBean();
-        u1.setPassword("passwordOne");
-        u2.setPassword("passwordTwo");
-        assertThat(u1.getPassword()).isNotEqualTo(u2.getPassword());
-    }
-
     // ==========================================================
     // 2. GETTER/SETTER
     // ==========================================================
@@ -148,24 +138,7 @@ class UserBeanFunctionalTest {
         assertThat(u.getName()).isNull();
     }
 
-    @Test
-    @DisplayName("Un utente appena creato ha admin=null")
-    void testNewUserHasNullAdmin() {
-        UserBean u = new UserBean();
-        assertThat(u.isAdmin()).isNull();
-    }
 
-    // ==========================================================
-    // 5. FINDING
-    // ==========================================================
 
-    @Test
-    @DisplayName("BCrypt: hash di 60 caratteri (CWE-916 risolto)")
-    void testDocumentSha1Usage() {
-        user.setPassword("password123");
-        assertThat(user.getPassword())
-                .as("BCrypt genera un hash di 60 caratteri, non più 40")
-                .hasSize(60) // era 40
-                .startsWith("$2a$");
-    }
+
 }

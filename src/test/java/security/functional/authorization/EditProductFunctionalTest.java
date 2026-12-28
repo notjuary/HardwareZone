@@ -50,7 +50,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         verify(support.request).getRequestDispatcher("index.jsp");
     }
 
-    // QUESTO È IL TEST CHE CHIEDEVI: va messo qui!
+
     @Test
     @DisplayName("FIXED: EditProduct gestisce utente anonimo senza NPE")
     void testUtenteAnonimo()  {

@@ -207,13 +207,16 @@ src/test/java/security/audit/
 | 14    | `testAddProductHasMultipartConfig`               | `@MultipartConfig`                          |
 | 15    | `testEditProductHasMultipartConfig`              | `@MultipartConfig`                          |
 
-**Logica:**
+**Logica e Bean:**
 
-| **#** | **Metodo**                                | **Cosa verifica** |
+| **#** | **Metodo** | **Cosa verifica** |
 | :---- | :---------------------------------------- | :---------------- |
-| 16    | `testEditProductPreservesImageIfNoUpload` | Preserva immagine |
-| 17    | `testEditProductRedirectsAfterUpdate`     | Redirect          |
-| 18-23 | altri                                     | Vari              |
+| 16 | `testEditProductPreservesImageIfNoUpload` | Preserva immagine |
+| 17 | `testEditProductRedirectsAfterUpdate` | Redirect |
+| 18 | `testNewUserHasNullAdmin` | Default admin=null |
+| 19 | `testAdminCaseInsensitive` | Case-insensitive |
+| 20 | `testAdminActiveCanAccess` | Admin attivo ha accesso |
+| 21 | `testDisabledAdminCannotAccess` | Admin disabilitato non ha accesso |
 
 ### 4.3 `AdminUserManagementTest.java` (20 test)
 
@@ -244,9 +247,15 @@ src/test/java/security/audit/
 
 **UserBean:**
 
-| **#** | **Metodo** | **Cosa verifica**     |
-| :---- | :--------- | :-------------------- |
-| 16-20 | altri      | Verifiche ruolo/stato |
+| **#** | **Metodo** | **Cosa verifica** |
+| :---- | :--------- | :---------------- |
+| 16 | `testUserBeanAllowsAdminChange` | Modifica ruolo admin |
+| 17 | `testUserBeanAllowsStateChange` | Modifica stato attivo |
+| 18 | `testUserBeanIdIsInteger` | ID è un intero univoco |
+| 19 | `testActiveAdminCanPerformActions` | Admin attivo può agire |
+| 20 | `testNormalUserCannotPerformActions` | Utente normale non può agire |
+| 21 | `testDisabledUserCannotPerformActions` | Utente disabilitato non può agire |
+
 
 ### 4.4 `ProfileAndCartTest.java` (20 test)
 
@@ -290,7 +299,11 @@ src/test/java/security/audit/
 
 | **#** | **Metodo** | **Cosa verifica** |
 | :---- | :--------- | :---------------- |
-| 17-20 | altri      | Diritti GDPR      |
+| 17 | `testUserCanViewOwnProfile` | GDPR: visualizzazione profilo |
+| 18 | `testUserCanEditOwnProfile` | GDPR: modifica profilo |
+| 19 | `testAdminCanViewOtherProfiles` | Admin vede altri profili |
+| 20 | `testUserBeanAfterEdit` | Campi aggiornati post-edit |
+| 21 | `testUserBeanPasswordIsHashed` | Password hashata (BCrypt) |
 
 ### 4.5 `AuthenticationTest.java` (15 test)
 
@@ -358,7 +371,7 @@ src/test/java/security/audit/
 | 6     | `testUrlJdbcCorretto`              | URL JDBC sicuro            |
 | 7     | `testParametriPoolConfigurati`     | Pool configurato           |
 
-### 5.3 `PaymentSecurityTest.java` (13 metodi, 22 esecuzioni)
+### 5.3 `PaymentSecurityTest.java` (17 metodi, 22 esecuzioni)
 
 **Validazione carta:**
 
@@ -416,7 +429,7 @@ src/test/java/security/audit/
 
 **Test totali: \~51**
 
-### 6.1 `InputValidationTest.java` (17 test)
+### 6.1 `InputValidationTest.java` (20 test)
 
 **Robustezza setter:**
 
@@ -444,6 +457,9 @@ src/test/java/security/audit/
 | 15    | `testValidProvincePassesRegex`         | Provincia valida       |
 | 16    | `testInvalidProvinceIsRejected`        | Provincia invalida     |
 | 17    | `testNameWithApostropheIsValid`        | Apostrofo valido       |
+| 18 | `testSqlInjectionInNameIsRejected` | SQLi su nome rifiutata |
+| 19 | `testBcryptDeterminismWithSpecialInput` | BCrypt genera hash diversi |
+| 20 | `testBcryptHandlesUnicode` | BCrypt gestisce Unicode |
 
 ### 6.2 `RegistrationFlowTest.java` (34 test)
 
@@ -467,7 +483,7 @@ Validazione completa di tutti i campi del form di registrazione:
 
 **Test totali: \~76**
 
-### 7.1 `BusinessLogicTest.java` (20 test)
+### 7.1 `BusinessLogicTest.java` (19 test)
 
 | **Categoria**          | **# Test** | **Cosa verifica**                |
 | :--------------------- | :--------- | :------------------------------- |
@@ -514,7 +530,7 @@ Validazione completa di tutti i campi del form di registrazione:
 3. `testDocumentNullProductRisk` — **FIXED**: rimosso `doRetrieveById(random)`, usa shuffle su lista completa
 4. `testProductsHomepageUsesRandom` — **FIXED**: `RANDOM` ora è `static final`
 
-### 7.4 `CartManagementTest.java` (16 test)
+### 7.4 `CartManagementTest.java` (15 test)
 
 | **Categoria**  | **# Test** |
 | :------------- |:-----------|
@@ -601,7 +617,7 @@ Coperti da `AuthenticationTest.java` — vedi sezione 4.5.
 
 | **Metrica**              | **Valore**   |
 | :----------------------- |:-------------|
-| **Test di audit totali** | **\~275**    |
+| **Test di audit totali** | **\~276**    |
 | **Classi di test**       | 15+          |
 | **Success rate**         | **100%**     |
 | **Ruolo**                | SAST manuale |
@@ -609,11 +625,11 @@ Coperti da `AuthenticationTest.java` — vedi sezione 4.5.
 ### 10.2 Copertura per Area OWASP
 
 | **Area**                        | **Test di audit** |
-| :------------------------------ | :---------------- |
-| A01 — Broken Access Control     | \~93              |
-| A02 — Cryptographic Failures    | \~40              |
-| A03 — Injection                 | \~51              |
-| A04 — Insecure Design           | \~76              |
+| :------------------------------ |:------------------|
+| A01 — Broken Access Control     | \~95              |
+| A02 — Cryptographic Failures    | \~35              |
+| A03 — Injection                 | \~54              |
+| A04 — Insecure Design           | \~74              |
 | A05 — Security Misconfiguration | \~18              |
 | A07 — Authentication Failures   | \~15 (in A01)     |
 
