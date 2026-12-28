@@ -1,14 +1,15 @@
-# Snyk — Analisi di Sicurezza Completa
+# Snyk - Analisi di Sicurezza Completa
 
-Questo documento raccoglie i risultati di due analisi Snyk:
+Questo documento raccoglie i risultati delle analisi Snyk:
 
 1. **Software Composition Analysis (SCA)** - dipendenze Java (`pom.xml`)
 2. **Container Scanning** - base image Docker (`Dockerfile`)
+3. **Aggiornamento del 28/12/2026** - nuova scansione: i numeri della Parte 3 sostituiscono quelli storici delle Parti 1 e 2
 
 ---
 ## Indice generale
 
-- [** Parte 1 — Snyk — Software Composition Analysis (SCA)**](#parte-1--snyk--software-composition-analysis-sca)
+- [** Parte 1 - Snyk - Software Composition Analysis (SCA)**](#parte-1--snyk--software-composition-analysis-sca)
     - [1. Configurazione e Integrazione](#1-configurazione-e-integrazione)
     - [2. Processo di scansione e rilevamento](#2-processo-di-scansione-e-rilevamento)
     - [3. Prioritizzazione](#3-prioritizzazione)
@@ -18,11 +19,11 @@ Questo documento raccoglie i risultati di due analisi Snyk:
         - [5.1.1 Scelta critica della versione target](#511-scelta-critica-della-versione-target)
         - [5.2 Aggiornamento di `json:json`](#52-aggiornamento-di-jsonjson)
 
-- [**Parte 2 — Snyk Container — Analisi e remediation della base image Docker**](#parte-2--snyk-container--analisi-e-remediation-della-base-image-docker)
+- [**Parte 2 - Snyk Container - Analisi e remediation della base image Docker**](#parte-2--snyk-container--analisi-e-remediation-della-base-image-docker)
     - [1. Configurazione e Integrazione](#1-configurazione-e-integrazione-1)
     - [2. Confronto Before / After](#2-confronto-before--after)
-        - [### 2.1 Prima scansione — `tomcat:10.1-jdk17`](#21-prima-scansione--tomcat101-jdk17)
-        - [2.2 Seconda Scansione — `tomcat:10.1-jre17-temurin-jammy`](#22-seconda-scansione--tomcat101-jre17-temurin-jammy)
+        - [### 2.1 Prima scansione - `tomcat:10.1-jdk17`](#21-prima-scansione--tomcat101-jdk17)
+        - [2.2 Seconda Scansione - `tomcat:10.1-jre17-temurin-jammy`](#22-seconda-scansione--tomcat101-jre17-temurin-jammy)
         - [2.3 Confronto Diretto](#23-confronto-diretto)
     - [3. Vulnerabilità risolte (15 CVE)](#3-vulnerabilità-risolte-15-cve)
         - [3.1 Perché `binutils` e `perl` sono spariti](#31-perché-binutils-e-perl-sono-spariti)
@@ -31,6 +32,10 @@ Questo documento raccoglie i risultati di due analisi Snyk:
         - [4.1 Dettagli della Vulnerabilità](#41-dettagli-della-vulnerabilità)
         - [4.2 Perché la CVE è rimasta irrisolta](#42-perché-la-cve-è-rimasta-irrisolta)
         - [4.3 Mitigazioni applicate](#43-mitigazioni-applicate)
+
+- [**Parte 3 - Aggiornamento scansione del 28/12/2026**](#parte-3--aggiornamento-scansione-del-28122026)
+    - [1. Snyk SCA (dipendenze Maven) - 1 issue, corretta](#1-snyk-sca-dipendenze-maven--1-issue-corretta)
+    - [2. Snyk Container (base image) - 29 issue residue](#2-snyk-container-base-image--29-issue-residue)
 
 ---
 
@@ -152,6 +157,10 @@ versione non vulnerabile (risolvendo anche la CWE-121 / DEP-02).
 </dependency>
 ```
 
+**Secondo aggiornamento (28/12/2026).** Una nuova scansione ha rilevato
+CVE-2026-59171 (CWE-770) anche su `20231013`: la dipendenza è stata aggiornata
+a `20260719`. Dettaglio nella Parte 3.
+
 # Parte 2 — Snyk Container — Analisi e remediation della base image Docker
 
 **Strumento:** Snyk Container  
@@ -162,16 +171,16 @@ versione non vulnerabile (risolvendo anche la CWE-121 / DEP-02).
 
 - [1. Configurazione e integrazione](#1-configurazione-e-integrazione)
 - [2. Confronto before / after](#2-confronto-before--after)
-   - [2.1 Prima scansione — `tomcat:10.1-jdk17`](#21-prima-scansione--tomcat101-jdk17)
-   - [2.2 Seconda scansione — `tomcat:10.1-jre17-temurin-jammy`](#22-seconda-scansione--tomcat101-jre17-temurin-jammy)
-   - [2.3 Confronto diretto](#23-confronto-diretto)
+    - [2.1 Prima scansione — `tomcat:10.1-jdk17`](#21-prima-scansione--tomcat101-jdk17)
+    - [2.2 Seconda scansione — `tomcat:10.1-jre17-temurin-jammy`](#22-seconda-scansione--tomcat101-jre17-temurin-jammy)
+    - [2.3 Confronto diretto](#23-confronto-diretto)
 - [3. Vulnerabilità risolte (15 CVE)](#3-vulnerabilità-risolte-15-cve)
-   - [3.1 Perché binutils e perl sono spariti](#31-perché-binutils-e-perl-sono-spariti)
-   - [3.2 Perché le altre 4 CVE sono cambiate](#32-perché-le-altre-4-cve-sono-cambiate)
+    - [3.1 Perché binutils e perl sono spariti](#31-perché-binutils-e-perl-sono-spariti)
+    - [3.2 Perché le altre 4 CVE sono cambiate](#32-perché-le-altre-4-cve-sono-cambiate)
 - [4. Analisi della CVE high residua: OpenSSL](#4-analisi-della-cve-high-residua-openssl)
-   - [4.1 Dettagli della vulnerabilità](#41-dettagli-della-vulnerabilità)
-   - [4.2 Perché la CVE è rimasta irrisolta](#42-perché-la-cve-è-rimasta-irrisolta)
-   - [4.3 Mitigazioni applicate](#43-mitigazioni-applicate)
+    - [4.1 Dettagli della vulnerabilità](#41-dettagli-della-vulnerabilità)
+    - [4.2 Perché la CVE è rimasta irrisolta](#42-perché-la-cve-è-rimasta-irrisolta)
+    - [4.3 Mitigazioni applicate](#43-mitigazioni-applicate)
 ---
 
 ## 1. Configurazione e integrazione
@@ -236,7 +245,7 @@ Il passaggio alla variante JRE ha eliminato **15 CVE di severità media**. La se
 | 14 | CVE-2026-53612 | `util-linux` | 514 | Sottoinsieme JRE non include questa CVE              |
 | 15 | CVE-2026-53614 | `util-linux` | 514 | Sottoinsieme JRE non include questa CVE              |
 
-**Totale:** 7 (binutils) + 4 (perl) + 1 (curl) + 1 (glibc) + 2 (util-linux) = **15 CVE** 
+**Totale:** 7 (binutils) + 4 (perl) + 1 (curl) + 1 (glibc) + 2 (util-linux) = **15 CVE**
 
 ### 3.1 Perché `binutils` e `perl` sono spariti
 
@@ -249,7 +258,7 @@ Non sono "sparite" come pacchetti (`curl`, `glibc`, `util-linux` esistono ancora
 
 ---
 
-## 4. Analisi della CVE High residua: OpenSSL
+## 4. Analisi della CVE High residua: OpenSSL (risolta upstream, vedi Parte 3)
 
 La vulnerabilità di severità **High** identificata da Snyk è **CVE-2026-84782** nel pacchetto `openssl`.
 
@@ -270,7 +279,7 @@ La vulnerabilità di severità **High** identificata da Snyk è **CVE-2026-84782
 
 ### 4.2 Perché la CVE è rimasta irrisolta
 
-La vulnerabilità è stata **accettata come rischio residuo** per le seguenti motivazioni tecniche:
+Al momento di questa analisi la vulnerabilità era stata **accettata come rischio residuo** per le seguenti motivazioni tecniche (nella scansione del 28/12/2026 non è più presente: vedi Parte 3):
 
 1. **Dipendenza dalla base image upstream:** la CVE è ereditata dalla base image `tomcat:10.1-jre17-temurin-jammy`. Snyk stesso conferma che **"The base image tomcat:10.1-jre17-temurin-jammy is up to date"**, ovvero non esiste una versione più recente di questa immagine che risolva la vulnerabilità.
 
@@ -293,11 +302,11 @@ Anche se la CVE non è stata risolta direttamente, il rischio associato è stato
 | **`.dockerignore`** | Best Practice | `.env` e altri file sensibili non vengono copiati nell'immagine. |
 
 ---
-## 5. Vulnerabilità Medium Residue (68 CVE)
+## 5. Vulnerabilità Medium Residue (68 CVE, storico — aggiornato nella Parte 3)
 
 ### 5.1 Sintesi
 
-Dopo il passaggio alla base image `tomcat:10.1-jre17-temurin-jammy`, sono rimaste **68 vulnerabilità di severità media**, tutte ereditate dalla base image stessa. Queste CVE **non sono state risolte** e sono state **accettate come rischio residuo** con motivazioni tecniche precise.
+Dopo il passaggio alla base image `tomcat:10.1-jre17-temurin-jammy`, erano rimaste **68 vulnerabilità di severità media** (ridotte a 21 nella scansione del 28/12/2026, vedi Parte 3), tutte ereditate dalla base image stessa. Queste CVE **non sono state risolte** e sono state **accettate come rischio residuo** con motivazioni tecniche precise.
 
 ### 5.2 Distribuzione per pacchetto
 
@@ -344,10 +353,67 @@ La maggior parte dei pacchetti vulnerabili (`binutils`, `perl`, `diffutils`, `at
 
 Un attaccante esterno non può sfruttarli senza **già avere accesso al container**.
 
+---
 
+# Parte 3 - Aggiornamento scansione del 28/12/2026
 
+Nuova scansione Snyk eseguita il **28/12/2026**. I numeri di questa sezione
+**sostituiscono** quelli delle Parti 1 e 2, che restano come storico del
+processo di remediation.
 
+## 1. Snyk SCA (dipendenze Maven) - 1 issue, corretta
 
+| Dipendenza | Issue | Severità | Fix |
+|:---|:---|:---:|:---|
+| `org.json:json@20231013` | CVE-2026-59171, CWE-770 (Allocation of Resources Without Limits or Throttling), CVSS 8.2 (v4.0) / 5.9 (v3.1), Priority Score 731 | High | Upgrade a `org.json:json@20260719` |
 
+La vulnerabilità riguarda `JSONObject.stringToValue()` e `XML.stringToValue()`:
+un letterale numerico estremamente lungo in input JSON/XML non fidato può
+consumare CPU eccessiva nella conversione in `BigInteger`/`BigDecimal`
+(DoS, CWE-770). Nel progetto la libreria è usata solo per **serializzare**
+risposte JSON in quattro servlet (`ShowCart`, `SearchProduct`,
+`ProductsHomepage`, `FilterProduct`) e mai per parsare input dell'utente,
+quindi il percorso vulnerabile non è raggiungibile. L'aggiornamento è stato
+comunque applicato nel `pom.xml` (`20231013` → `20260719`) come difesa in
+profondità e per mantenere la SCA pulita.
 
+## 2. Snyk Container (base image) - 29 issue residue
 
+| Severità Snyk | Issue |
+|:---:|:---:|
+| Critical | 0 |
+| High | 0 |
+| Medium | 21 |
+| Low | 8 |
+| **Totale** | **29** |
+
+Rispetto alla scansione precedente (89 issue, di cui 68 Medium e 1 High su
+OpenSSL) il totale è sceso a **29** e non restano issue High/Critical.
+
+In particolare la High residua storica, **CVE-2026-84782** su
+`openssl@3.0.2-0ubuntu1.26` (sezione 4 della Parte 2), **non è più presente**:
+non è stata corretta da una modifica al Dockerfile, ma dall'aggiornamento
+upstream della base image. Il tag `tomcat:10.1-jre17-temurin-jammy` non è
+fissato a un digest, quindi a ogni rebuild Docker scarica la revisione più
+recente dell'immagine ufficiale, che incorpora i pacchetti Ubuntu 22.04
+aggiornati (incluso OpenSSL alla versione corretta `3.0.2-0ubuntu1.30` o
+successiva, una volta pubblicata nei repository Ubuntu). È il rovescio della
+medaglia del tag mobile: si ricevono le patch di sicurezza upstream senza
+intervento, ma la build non è perfettamente riproducibile; l'alternativa
+(pin del digest + aggiornamenti automatici con Dependabot/Renovate) è
+documentata come evoluzione possibile.
+
+Le 29 residue sono tutte pacchetti di sistema della base image, con exploit
+maturity **"No known exploit"** e Priority Score 300 (Medium) o 150 (Low).
+Esempi principali: `expat/libexpat1` (CVE-2026-77214, CWE-125),
+`systemd/libudev1` (CVE-2026-121876, CWE-359), `gcc-12/libgcc-s1`
+(CVE-2026-95619, CWE-190), `cyrus-sasl2` (CVE-2026-107161, CWE-122),
+`perl/perl-base` (CVE-2026-9538, CVE-2026-48962), `krb5` (CVE-2026-107778),
+`wget` (CVE-2021-31879), `dash`, `tar`, `gnutls28`, `glibc`.
+
+Restano **rischio accettato** per le stesse motivazioni della sezione 5.3
+della Parte 2: nessun fix disponibile in una base image più recente, nessun
+exploit noto e pacchetti non raggiungibili dall'esterno (non esposti da
+Tomcat e non invocati dall'applicazione). La mitigazione strutturale resta
+il passaggio periodico a una base image aggiornata e la riduzione della
+superficie (immagine JRE invece di JDK, già applicata).
