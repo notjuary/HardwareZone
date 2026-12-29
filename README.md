@@ -457,6 +457,7 @@ Snyk è configurato in 3 job:
 | Hardcoded passwords nei test                   |   Low    |          Documentato           |
 | CVV getter esposto                             |   Low    |          Documentato           |
 | SELECT * (fixato)                              |    -     |             FIXED              |
+| Vulnerabilità pacchetti base image container (Ubuntu 22.04) | Medium/Low | 29 residue (21 Medium, 8 Low), nessuna High/Critical — rischio accettato, aggiornamento tramite rebuild dell'immagine upstream |
 
 ### 4.5 Report GitGuardian
 
