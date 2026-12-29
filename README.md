@@ -54,7 +54,7 @@
     - [2.3 Matrice di Accesso RBAC](#23-matrice-di-accesso-rbac)
 3. [API Reference](#3-api-reference)
 4. [Test e Qualità del Codice](#4-test-e-qualità-del-codice)
-    - [4.1 Test di Audit Statistico](#41-test-di-audit-statistico)
+    - [4.1 Test di Audit Statico](#41-test-di-audit-statico)
     - [4.2 Test Funzionali](#42-test-funzionali)
     - [4.3 Report SonarCloud](#43-report-sonarcloud)
     - [4.4 Report Snyk](#44-report-snyk)
@@ -86,7 +86,7 @@
 
 | Livello | Tecnologia | Versione                 |
 |:---|:---|:-------------------------|
-| **Linguaggio** | Java | 21 (build target: 8)     |
+| **Linguaggio** | Java | 17   |
 | **Web** | Jakarta Servlet | 5.0.0                    |
 | **View** | JSP + JSTL | 3.0                      |
 | **Database** | MySQL | 8                        |
@@ -232,7 +232,7 @@ HardwareZone/src/
 │
 └── test/
     └── java/
-        └── security/                 # 55 classi di test
+        └── security/                 # 59 classi di test ((57 classi di test + 2 di supporto)
             ├── audit/                # Test di audit statico (SAST manuale)
             │   ├── authorization/    # A01 + A07 — ~93 test
             │   ├── businesslogic/    # A04 — ~76 test
@@ -250,7 +250,7 @@ HardwareZone/src/
             │   ├── dataprotection/   # ~14 test
             │   └── inputvalidation/  # ~11 test
             │
-            └── (audit + functional = ~454 test su 55 classi)
+            └── (audit + functional = 460 esecuzioni su 57 classi di test)
 ```
 
 ### Ruolo delle directory
@@ -359,11 +359,11 @@ Il progetto adotta una strategia di test **a più livelli**:
 - **Test funzionali**: eseguono il codice di produzione con Mockito (Servlet API) e H2 (database in-memory), verificando il comportamento a runtime.
 - **Tool automatici**: SonarCloud (qualità + coverage), Snyk (SAST + SCA), GitGuardian (secret scanning).
 
-### 4.1 Test di audit statistico
+### 4.1 Test di audit statico
 
-**File di report completo:** [`docs/audit-test.md`](docs/audit-tests.md)
+**File di report completo:** [`docs/audit-tests.md`](docs/audit-tests.md)
 
-I test di audit sono **~275** e coprono:
+I test di audit sono **~281** e coprono:
 
 | Area OWASP                      | Test |
 |:--------------------------------|:---:|
@@ -378,21 +378,22 @@ I test di audit sono **~275** e coprono:
 
 **File di report completo:** [`docs/functional-tests.md`](docs/functional-tests.md)
 
-I test funzionali sono **~179** e utilizzano:
+I test funzionali sono **~179 (170 @Test + 3 parametrizzati, 9 casi)** e utilizzano:
 
 - **Mockito** per simulare `HttpServletRequest`, `HttpServletResponse`, `HttpSession`, `RequestDispatcher`.
 - **H2 in-memory** (modalità MySQL) per testare i DAO contro un database reale.
 - **JaCoCo** per la misurazione della coverage.
 
-**Classi di test:** 40, suddivise in:
+**Classi di test:** 42 (più 2 di supporto), suddivise in:
 
-| Categoria | File | Test |
-|:---|:---:|:---:|
-| Authorization (Servlet) | 15 | ~45 |
-| Business Logic (Bean) | 14 | ~20 |
-| DAO Integration | 7 | ~30 |
-| Data Protection | 2 | ~14 |
-| Input Validation | 2 | ~11 |
+| Categoria               | File | Test |
+|:------------------------|:----:|:----:|
+| Authorization (Servlet) |  16  |  83  |
+| Business Logic (Bean)   |  14  |  41  |
+| DAO Integration         |  7   |  30  |
+| Data Protection         |  2   |  24  |
+| Input Validation        |  2   |  7   |
+| Coverage                |  1   |  6   |
 
 **Coverage sul New Code:** **≥ 80%** (sopra la soglia dell'80%).
 
@@ -448,17 +449,18 @@ Snyk è configurato in 3 job:
 
 **Finding principali:**
 
-| Finding | Severità |    Stato    |
-|:---|:--------:|:-----------:|
-| SHA-1 weak hash in `UserBean.java` |   High   | Documentato |
-| SQL Injection (fixato con `PreparedStatement`) |   High   |    FIXED    |
-| Hardcoded passwords nei test |   Low    | Documentato |
-| CVV getter esposto |   Low    | Documentato |
-| SELECT * (fixato) |    -     |    FIXED    |
+| Finding | Severità |             Stato              |
+|:---|:--------:|:------------------------------:|
+| SHA-1 weak hash in `UserBean.java` |   High   |         FIXED (BCrypt)         |
+| SQL Injection (fixato con `PreparedStatement`) |   High   |             FIXED              |
+|riga org.json CVE-2026-59171|High| FIXED (con upgrade a 20260719) |
+| Hardcoded passwords nei test |   Low    |          Documentato           |
+| CVV getter esposto |   Low    |          Documentato           |
+| SELECT * (fixato) |    -     |             FIXED              |
 
 ### 4.5 Report GitGuardian
 
-**File di report completo:** [`docs/GitGuardian/README.md`](docs/Git Guardian/README.md)
+**File di report completo:** [`docs/Git%20Guardian/README.md`](docs/Git Guardian/README.md)
 
 GitGuardian scansiona i commit per rilevare **secret hardcoded** (API key, token, password).
 
@@ -482,7 +484,7 @@ docker pull francescobarlotti/hardwarezone:latest
 - `sha-<commit>` - build specifica
 - `1.0.0`, `1.0` - release semantiche (quando pushi un tag `v*`)
 
-**Base image:** `tomcat:10.1-jdk21-temurin`  
+**Base image:** `tomcat:10.1-jre17-temurin-jammy; docker-compose.yml` → `docker-compose.yaml`  
 
 
 ### 5.2 Docker compose
@@ -603,13 +605,13 @@ Push / PR
 
 **Dettaglio job:**
 
-| Job | Workflow | Dipende da           | Descrizione |
-|:---|:---|:---------------------|:---|
-| **Test** | `test.yml` | -                    | Esegue `mvn -B clean verify` (481 test) |
-| **Snyk** | `snyk.yml` | -                    | SCA, SAST e Container scan |
-| **GitGuardian** | `gitguardian.yml` | -                    | Secret scanning |
-| **SonarCloud** | `sonar.yml` | `test`               | Analisi qualità + coverage |
-| **Docker** | `docker-publish.yml` | `test`, `sonarcloud` | Build e push su DockerHub |
+| Job | Workflow | Dipende da           | Descrizione                             |
+|:---|:---|:---------------------|:----------------------------------------|
+| **Test** | `test.yml` | -                    | Esegue `mvn -B clean verify` (460 test) |
+| **Snyk** | `snyk.yml` | -                    | SCA, SAST e Container scan              |
+| **GitGuardian** | `gitguardian.yml` | -                    | Secret scanning                         |
+| **SonarCloud** | `sonar.yml` | `test`               | Analisi qualità + coverage              |
+| **Docker** | `docker-publish.yml` | `test`, `sonarcloud` | Build e push su DockerHub               |
 
 **Trigger:**
 
@@ -630,4 +632,4 @@ Push / PR
 ---
 
 
-*Ultimo aggiornamento: 24/10/2026*
+*Ultimo aggiornamento: 29/12/2026*

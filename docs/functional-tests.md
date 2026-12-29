@@ -33,11 +33,11 @@ I **test funzionali** sono test che **eseguono il codice di produzione** con ogg
 | Aspetto |             Valore              |
 |:---|:-------------------------------:|
 | **Test totali** |              ~195               |
-| **Classi di test** |               40                |
+| **Classi di test** |                42 (+2 di supporto)                 |
 | **Tecnologia** | JUnit 5, Mockito 5, H2, AssertJ |
 | **Contributo Coverage** |           Sì (JaCoCo)           |
 | **Durata media** |          ~3-5 secondi           |
-| **Coverage SonarCloud** | **≥ 80.0%** (New Code) |
+| **Coverage SonarCloud** |     coverage New Code 80,0% su SonarCloud    |
 
 ### Obiettivi
 

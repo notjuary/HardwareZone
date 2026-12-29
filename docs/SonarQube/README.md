@@ -209,20 +209,21 @@ jobs:
 
 | Area OWASP                      | Classi audit | Test audit | Classi funzionali | Test funzionali |
 |:--------------------------------|:---:|:---:|:---:|:---:|
-| A01 - Broken Access Control     | 5 | ~93 | 15 | ~45 |
-| A02 - Cryptographic Failures    | 3 | ~40 | 2 | ~14 |
-| A03 - Injection                 | 2 | ~51 | 2 | ~11 |
-| A04 - Insecure Design           | 4 | ~76 | 14 | ~20 |
-| A05 - Security Misconfiguration | 1 | ~18 | - | - |
-| A07 - Authentication Failures   | (in A01) | ~15 | 2 | ~10 |
-| GDPR / Business Logic / DAO     | - | - | (in A04) | ~75 |
-| **TOTALE**                      | **15** | **~275** | **40** | **~179** |
+| A01 - Broken Access Control     | 4 | 80 | 13 | 70 |
+| A02 - Cryptographic Failures    | 3 | 40 | 2 | 12 |
+| A03 - Injection / Input Validation | 2 | 54 | 2 | 7 |
+| A04 - Insecure Design / Business Logic | 4 | 74 | 14 | 41 |
+| A05 - Security Misconfiguration | 1 | 18 | - | - |
+| A07 - Authentication Failures   | 1 | 15 | 3 | 13 |
+| DAO Integration                 | - | - | 7 | 30 |
+| Coverage (catch servlet)        | - | - | 1 | 6 |
+| **TOTALE**                      | **15** | **281** | **42** | **179** |
 
-**Totale complessivo:** 55 classi di test, **~454 test**.
+**Totale complessivo:** 57 classi di test (+2 di supporto), **460 esecuzioni** (444 `@Test` + 5 parametrizzati, 16 casi).
 
 >  **Documentazione dettagliata:**
-> - Test di audit statistico: [`docs/audit-tests.md`](./audit-tests.md)
-> - Test funzionali H2: [`docs/functional-tests.md`](./functional-tests.md)
+> - Test di audit statico: [docs/audit-tests.md](../audit-tests.md)
+> - Test funzionali H2: [docs/functional-tests.md](../functional-tests.md)
 
 ---
 
@@ -662,11 +663,11 @@ La regola S1192 segnala la duplicazione di stringhe letterali, che rende il codi
 ---
 ### 6.14 Test aggiunti — Raggiungimento Coverage (Overall Code)
 
-| File | Cosa risolve | Dettaglio |
-|:---|:---|:---|
-| `CoverageBoosterTest.java` | Coverage < 80% sul New Code (Quality Gate Failed) | Aggiunti 5 test mirati a coprire i blocchi `catch` delle Servlet tramite Mockito (`doThrow`), portando la coverage oltre la soglia dell'80%. |
+| File | Cosa risolve | Dettaglio                                                                                                                                    |
+|:---|:---|:---------------------------------------------------------------------------------------------------------------------------------------------|
+| `CoverageBoosterTest.java` | Coverage < 80% sul New Code (Quality Gate Failed) | Aggiunti 6 test mirati a coprire i blocchi `catch` delle Servlet tramite Mockito (`doThrow`), portando la coverage oltre la soglia dell'80%. |
 
-### 6.7 Impatto sull'Overall Code
+### 6.15 Impatto sull'Overall Code
 
 | Categoria | Prima | Dopo | Δ |
 |-----------|:-----:|:----:|:---:|

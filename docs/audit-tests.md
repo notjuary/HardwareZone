@@ -1,7 +1,7 @@
-# Test di Audit Statistico di Sicurezza — HardwareZone
+# Test di Audit Statico di Sicurezza — HardwareZone
 
 **Progetto:** HardwareZone — E-commerce di componenti hardware  
-**Categoria:** Test di audit statistico (SAST manuale)  
+**Categoria:** Test di audit statico (SAST manuale)  
 **Framework:** JUnit 5 + AssertJ (analisi sorgenti)  
 **Data:** 06/10/2026
 
@@ -24,15 +24,15 @@
 
 ## 1. Panoramica
 
-I **test di audit statistico** sono test che **leggono il codice sorgente come testo** e verificano pattern di sicurezza tramite `source.contains(...)` e regex. **Non eseguono il codice**, ma **documentano finding strutturali** in modo ripetibile.
+I **test di audit statico** sono test che **leggono il codice sorgente come testo** e verificano pattern di sicurezza tramite `source.contains(...)` e regex. **Non eseguono il codice**, ma **documentano finding strutturali** in modo ripetibile.
 
 ### Caratteristiche
 
-| Aspetto | Valore |
-|:---|:---:|
-| **Test totali** | ~275 |
-| **Classi di test** | 15+ |
-| **Tecnologia** | JUnit 5, AssertJ, `Files.readAllBytes` |
+| Aspetto |                    Valore                    |
+|:---|:--------------------------------------------:|
+| **Test totali** |                     281                      |
+| **Classi di test** |                      15                      |
+| **Tecnologia** |    JUnit 5, AssertJ, `Files.readAllBytes`    |
 | **Ruolo** | **SAST manuale** — audit del codice sorgente |
 
 ### Obiettivi
@@ -667,18 +667,18 @@ I test di audit hanno **scoperto 40+ finding**, di cui **10 risolti** durante l'
 
 ### 10.4 Blockers SonarQube risolti (Overall Code)
 
-| File | Finding | Fix |
-| :--- | :--- | :--- |
+| File | Finding | Fix                                                  |
+| :--- | :--- |:-----------------------------------------------------|
 | `CartDAO.java` | Try-with-resources | `PreparedStatement` e `ResultSet` dentro `try (...)` |
-| `ProductDAO.java` | Try-with-resources + SELECT * | Idem + colonne esplicite |
-| `UserDAO.java` | Try-with-resources + SELECT * | Idem |
-| `OrderDAO.java` | Try-with-resources + SELECT * | Idem |
-| `OrderProductDAO.java` | Try-with-resources + SELECT * | Idem |
-| `CategoryDAO.java` | Try-with-resources + SELECT * | Idem |
-| `PaymentDAO.java` | Try-with-resources | `PreparedStatement` dentro `try (...)` |
-| `ProductsHomepage.java` | Random non riutilizzato | `RANDOM` static final |
-| `UserBean.java` | SHA-1 (High) | **Non fixato** — compatibilità DB |
-| `OrderDAO.java`, `CategoryDAO.java`, `CartDAO.java` | Ritorno `ArrayList` invece di `List` | Cambiato il tipo di ritorno in `List<...>` |
+| `ProductDAO.java` | Try-with-resources + SELECT * | Idem + colonne esplicite                             |
+| `UserDAO.java` | Try-with-resources + SELECT * | Idem                                                 |
+| `OrderDAO.java` | Try-with-resources + SELECT * | Idem                                                 |
+| `OrderProductDAO.java` | Try-with-resources + SELECT * | Idem                                                 |
+| `CategoryDAO.java` | Try-with-resources + SELECT * | Idem                                                 |
+| `PaymentDAO.java` | Try-with-resources | `PreparedStatement` dentro `try (...)`               |
+| `ProductsHomepage.java` | Random non riutilizzato | `RANDOM` static final                                |
+| `UserBean.java` | SHA-1 (High) | FIXED - migrato a BCrypt cost 12                     |
+| `OrderDAO.java`, `CategoryDAO.java`, `CartDAO.java` | Ritorno `ArrayList` invece di `List` | Cambiato il tipo di ritorno in `List<...>`           |
 
 ### 10.5 Finding ancora aperti
 - CSRF su azioni GET (`SetAdmin`, `SetStateUser`, `EditProfile`)

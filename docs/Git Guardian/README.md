@@ -85,13 +85,13 @@ La scansione ha prodotto due alert distinti, entrambi classificati come **critic
 
 ## 5. Processo di remediation
 
-1. **Rimozione dal codice sorgente.** La password è stata eliminata da `ConPool.java` e da `docker-compose.yaml`.
-2. **Esternalizzazione della configurazione.** Il codice Java è stato modificato per leggere host, porta, database, utente e password tramite `System.getenv()` (`MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`), applicando il principio **fail-fast**: se `MYSQL_PASSWORD` non è impostata, l'applicazione lancia un'eccezione e non parte.
-3. **Configurazione locale sicura.** Le variabili sono fornite tramite un file `.env`, aggiunto a `.gitignore` per impedirne il commit.
-4. **Configurazione CI/CD sicura.** I valori sono stati salvati come GitHub Actions Secrets (`MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`) e iniettati nei job tramite un file `.env` generato al volo sul runner.
-5. **Rotazione della credenziale.** La password compromessa è stata cambiata sul database, invalidando il valore esposto nella cronologia Git.
-6. **Chiusura dell'incidente.** Gli alert su GitGuardian sono stati marcati come `Resolved` con motivazione *"Credential rotated and removed from source code"*.
+1. **Rimozione dal codice sorgente.** Le credenziali demo ereditate dal progetto di partenza sono state eliminate da `ConPool.java`, da `docker-compose.yaml` e dal repository (`.env`, WAR, `.idea/` e file di supporto rimossi dal tracking Git).
+2. **Esternalizzazione della configurazione.** Il codice Java legge host, porta, database, utente e password tramite `System.getenv()` (`MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`), applicando il principio **fail-fast**: se `MYSQL_PASSWORD` non è impostata, l'applicazione lancia un'eccezione e non parte.
+3. **Configurazione locale sicura.** Le variabili sono fornite tramite un file `.env` locale, escluso dal commit tramite `.gitignore`.
+4. **Configurazione CI/CD sicura.** La chiave API di GitGuardian è salvata come GitHub Actions Secret `GITGUARDIAN_API_KEY` e passata al job ggshield tramite variabile d'ambiente; nessun secret è presente nel codice o nei workflow.
 
+
+**Nota:** le credenziali rimosse erano valori demo del progetto da cui HardwareZone è stato ereditato, non segreti di produzione; restano comunque nella cronologia Git, motivo per cui valori reali andrebbero sempre ruotati dopo un'esposizione di questo tipo.
 ---
 
 
