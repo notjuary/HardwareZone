@@ -484,7 +484,7 @@ docker pull francescobarlotti/hardwarezone:latest
 - `sha-<commit>` - build specifica
 - `1.0.0`, `1.0` - release semantiche (quando pushi un tag `v*`)
 
-**Base image:** `docker-compose.yaml`  
+**Base image:** `tomcat:10.1-jre17-temurin-jammy` 
 
 
 ### 5.2 Docker compose

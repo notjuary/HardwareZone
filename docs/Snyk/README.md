@@ -299,8 +299,7 @@ Anche se la CVE non è stata risolta direttamente, il rischio associato è stato
 | **Multi-stage build** | Best Practice | L'immagine finale non contiene Maven, JDK di build, né tool di sviluppo, riducendo la superficie d'attacco complessiva. |
 | **Rimozione delle webapp di default** | Hardening | Eliminazione di vettori d'attacco inutili. |
 | **`HEALTHCHECK`** | Best Practice | L'orchestratore può rilevare e riavviare automaticamente il container se compromesso. |
-| **`.dockerignore`** | Best Practice | `.env` e altri file sensibili non vengono copiati nell'immagine. |
-
+| Vulnerabilità pacchetti base image container (Ubuntu 22.04) | Medium/Low | 29 residue (21 Medium, 8 Low), nessuna High/Critical — rischio accettato, aggiornamento tramite rebuild dell'immagine upstream |
 ---
 ## 5. Vulnerabilità Medium Residue (68 CVE, storico — aggiornato nella Parte 3)
 
