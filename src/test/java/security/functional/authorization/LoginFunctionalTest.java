@@ -30,7 +30,7 @@ class LoginFunctionalTest extends BaseFunctionalTest {
         support = new ServletTestSupport() {};
         support.setUpBase();
 
-        // FIX: Usa UserDAO per creare gli utenti e far generare l'hash BCrypt automaticamente
+        // Usa UserDAO per creare gli utenti e far generare l'hash BCrypt automaticamente
         UserDAO userDAO = new UserDAO();
 
         UserBean admin = new UserBean();

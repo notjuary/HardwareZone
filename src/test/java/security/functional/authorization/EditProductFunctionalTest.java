@@ -58,7 +58,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
 
         EditProduct servlet = new EditProduct();
 
-        // FIX: non deve più lanciare NPE
+
         assertDoesNotThrow(() ->
                 support.invokeDoPost(servlet, support.request, support.response)
         );
@@ -81,7 +81,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
 
         EditProduct servlet = new EditProduct();
 
-        // FIX: Usa invokeDoPost, non invokeDoGet! E non lancia eccezioni.
+
         assertDoesNotThrow(() ->
                 support.invokeDoPost(servlet, support.request, support.response)
         );
@@ -116,7 +116,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         ServletContext mockContext = mock(ServletContext.class);
         when(mockContext.getRealPath("")).thenReturn(System.getProperty("java.io.tmpdir"));
 
-        // FIX FONDAMENTALE: Usa spy() per intercettare getServletContext()
+
         EditProduct servlet = spy(new EditProduct());
         doReturn(mockContext).when(servlet).getServletContext();
 

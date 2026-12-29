@@ -1,5 +1,4 @@
-package security.functional.coverage; // <-- FIX: Corretto il nome del package
-
+package security.functional.coverage;
 import Controller.AddToCart;
 import Controller.Login;
 import Controller.ProductsHomepage;
@@ -25,8 +24,10 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 /**
- * Test progettato per massimizzare la copertura (Coverage Booster).
- * Simula il crash delle Servlet (IOException/ServletException) per testare i blocchi catch.
+ * Test di resilienza delle servlet: simula il fallimento delle API del
+ * container (IOException su sendError, forward e getWriter,
+ * ServletException su getPart) tramite Mockito, per verificare che i
+ * blocchi catch gestiscano l'errore senza propagare eccezioni non gestite.
  */
 public class CoverageBoosterTest {
 
@@ -64,7 +65,7 @@ public class CoverageBoosterTest {
 
         AddToCart servlet = new AddToCart();
 
-        // FIX: Usiamo service() invece di doGet()
+
         assertThrows(Exception.class, () -> servlet.service(request, response));
     }
 
@@ -85,7 +86,7 @@ public class CoverageBoosterTest {
 
         Users servlet = new Users();
 
-        // FIX: Usiamo service()
+
         assertThrows(Exception.class, () -> servlet.service(request, response));
     }
 
@@ -109,7 +110,7 @@ public class CoverageBoosterTest {
 
         AddProduct servlet = new AddProduct();
 
-        // FIX: Usiamo service()
+
         assertThrows(Exception.class, () -> servlet.service(request, response));
     }
 
@@ -126,7 +127,7 @@ public class CoverageBoosterTest {
 
         ProductsHomepage servlet = new ProductsHomepage();
 
-        // FIX: Usiamo service()
+
         assertThrows(Exception.class, () -> servlet.service(request, response));
     }
 

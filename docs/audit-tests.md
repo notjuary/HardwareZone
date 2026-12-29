@@ -595,11 +595,11 @@ Validazione completa di tutti i campi del form di registrazione:
 
 **ConPool:**
 
-| **#** | **Metodo**                         | **Cosa verifica**      |
-| :---- | :--------------------------------- | :--------------------- |
-| 16    | `testConPoolIsSingleton`           | Static DataSource      |
-| 17    | `testConPoolGetConnectionIsStatic` | Static method          |
-| 18    | `testConPoolUrlHasSecurityParams`  | `serverTimezone` + SSL |
+| **#** | **Metodo**                           | **Cosa verifica**      |
+| :---- |:-------------------------------------| :--------------------- |
+| 16    | `testConPoolIsSingleton`             | Static DataSource      |
+| 17    | `testConPoolGetConnectionIsStatic`   | Static method          |
+| 18    | `testConPoolUrlHasInsecureSslSetting` | Finding: connessione JDBC non cifrata (`useSSL=false`) |
 
 ---
 

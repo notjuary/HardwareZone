@@ -232,7 +232,7 @@ HardwareZone/src/
 │
 └── test/
     └── java/
-        └── security/                 # 59 classi di test ((57 classi di test + 2 di supporto)
+        └── security/                 # 59 classi di test ((57 file di test + 2 di supporto)
             ├── audit/                # Test di audit statico (SAST manuale)
             │   ├── authorization/    # A01 + A07 — ~93 test
             │   ├── businesslogic/    # A04 — ~76 test
@@ -363,22 +363,22 @@ Il progetto adotta una strategia di test **a più livelli**:
 
 **File di report completo:** [`docs/audit-tests.md`](docs/audit-tests.md)
 
-I test di audit sono **~281** e coprono:
+I test di audit sono **281** e coprono:
 
 | Area OWASP                      | Test |
 |:--------------------------------|:---:|
-| A01 - Broken Access Control     | ~93 |
-| A02 - Cryptographic Failures    | ~40 |
-| A03 - Injection                 | ~51 |
-| A04 - Insecure Design           | ~76 |
-| A05 - Security Misconfiguration | ~18 |
-| A07 - Authentication Failures   | ~15 |
+| A01 - Broken Access Control     |  80 |
+| A02 - Cryptographic Failures    |  40 |
+| A03 - Injection                 |  54 |
+| A04 - Insecure Design           |  74 |
+| A05 - Security Misconfiguration |  18 |
+| A07 - Authentication Failures   | 15  |
 
 ### 4.2 Test funzionali
 
 **File di report completo:** [`docs/functional-tests.md`](docs/functional-tests.md)
 
-I test funzionali sono **~179 (170 @Test + 3 parametrizzati, 9 casi)** e utilizzano:
+I test funzionali sono **179 (170 @Test + 3 parametrizzati, 9 casi)** e utilizzano:
 
 - **Mockito** per simulare `HttpServletRequest`, `HttpServletResponse`, `HttpSession`, `RequestDispatcher`.
 - **H2 in-memory** (modalità MySQL) per testare i DAO contro un database reale.
@@ -391,7 +391,7 @@ I test funzionali sono **~179 (170 @Test + 3 parametrizzati, 9 casi)** e utilizz
 | Authorization (Servlet) |  16  |  83  |
 | Business Logic (Bean)   |  14  |  41  |
 | DAO Integration         |  7   |  30  |
-| Data Protection         |  2   |  24  |
+| Data Protection         |  2   |  12  |
 | Input Validation        |  2   |  7   |
 | Coverage                |  1   |  6   |
 
@@ -410,15 +410,15 @@ SonarCloud è integrato nella pipeline CI/CD e valuta:
 
 **Stato finale (New Code):**
 
-| Metrica | Valore | Soglia | Stato |
-|:---|:---:|:---:|:---:|
-| Quality Gate | **PASSED** | — | ✅ |
-| New Issues | **0** | 0 | ✅ |
-| Coverage | **80.0%** | ≥ 80.0% | ✅ |
-| Duplications | **0.13%** | ≤ 3.0% | ✅ |
-| Security Rating | **C** | C | ✅ |
-| Reliability Rating | **B** | B | ✅ |
-| Maintainability Rating | **A** | A | ✅ |
+| Metrica |   Valore   | Soglia  | Stato |
+|:---|:----------:|:-------:|:---:|
+| Quality Gate | **PASSED** |    —    | ✅ |
+| New Issues |   **0**    |    0    | ✅ |
+| Coverage | **80.0%**  | ≥ 80.0% | ✅ |
+| Duplications | **0.13%**  | ≤ 3.0%  | ✅ |
+| Security Rating |   **A**    |    A    | ✅ |
+| Reliability Rating |   **A**    |    A    | ✅ |
+| Maintainability Rating |   **A**    |    A    | ✅ |
 
 *Nota: la coverage sul New Code è fissata all'80.0% su 8 nuove righe da coprire, garantendo il superamento del Quality Gate.*
 

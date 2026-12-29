@@ -130,7 +130,7 @@ Questa convenzione permette di distinguere i due approcci già dal nome.
 | **Coverage SonarCloud** | **> 80.0%** (New Code) |
 | Quality Gate SonarCloud |       **Passed**       |
 | **Success rate** |        **100%**        |
-| Durata media esecuzione |       ~5 secondi       |
+| Durata media esecuzione |      ~23 secondi       |
 | Quality Gate SonarCloud |       **Passed**       |
 
 ---
@@ -153,27 +153,37 @@ Questa convenzione permette di distinguere i due approcci già dal nome.
 
 ## 6. Finding documentati
 
-La suite ha identificato **40+ finding**, di cui **12 critici**. La seguente tabella riassume i **finding di sicurezza più rilevanti** emersi a runtime:
+## 6. Finding documentati
 
-| # | Finding | CWE |                Severità                | Test |
-|:--|:---|:---:|:--------------------------------------:|:---|
-| 1 | Privilege escalation (`SetStateUser`) | CWE-269 |                Critica                 | `SetStateUserFunctionalTest` |
-| 2 | Self-lockout admin | CWE-269 |                Critica                 | `SetStateUserFunctionalTest` |
-| 3 | CSRF su azioni GET | CWE-352 |                Critica                 | `AdminUserManagementTest` |
-| 4 | SQL Injection in `UserDAO` | CWE-89 | Mitigata (mitigata, PreparedStatement) | `DaoIntegrationTest` |
-| 5 | SQL Injection in `ProductDAO` | CWE-89 | Mitigata (mitigata, PreparedStatement) | `DaoIntegrationTest` |
-| 6 | Unrestricted File Upload | CWE-434 |                Critica                 | `AdminFunctionsTest` |
-| 7 | Race condition su stock | CWE-362 |                Critica                 | `PaymentSecurityTest` |
-| 8 | Loop infinito `ProductsHomepage` | CWE-835 |                Corretta                | `ProductViewTest` |
-| 9 | PCI-DSS: numero carta in chiaro | CWE-312 |                Critica                 | `PaymentDAOFunctionalTest` |
+La suite documenta i **finding di sicurezza più rilevanti** emersi
+dall'audit statico e dai test funzionali. Alcuni sono già stati
+corretti (stato FIXED o Mitigata), altri restano documentati come
+rischio noto con la remediation proposta nei messaggi di asserzione
+dei test corrispondenti.
+
+| #  | Finding | CWE |                Severità                | Test |
+|:---|:---|:---:|:--------------------------------------:|:---|
+| 1  | Privilege escalation (`SetStateUser`) | CWE-269 |                Critica                 | `SetStateUserFunctionalTest` |
+| 2  | Self-lockout admin | CWE-269 |                Critica                 | `SetStateUserFunctionalTest` |
+| 3  | CSRF su azioni GET | CWE-352 |                Critica                 | `AdminUserManagementTest` |
+| 4  | SQL Injection in `UserDAO` | CWE-89 | Mitigata | `DaoIntegrationTest` |
+| 5  | SQL Injection in `ProductDAO` | CWE-89 | Mitigata  | `DaoIntegrationTest` |
+| 6  | Unrestricted File Upload | CWE-434 |                Critica                 | `AdminFunctionsTest` |
+| 7  | Race condition su stock | CWE-362 |                Critica                 | `PaymentSecurityTest` |
+| 8  | Loop infinito `ProductsHomepage` | CWE-835 |                Corretta                | `ProductViewTest` |
+| 9  | PCI-DSS: numero carta in chiaro | CWE-312 |                Critica                 | `PaymentDAOFunctionalTest` |
 | 10 | NPE su `user.isAdmin()` (12+ Servlet) | CWE-476 |               Alta-FIXED               | `AuthorizationTest` |
-| 11 | SHA-1 per password | CWE-916 |               **FIXED**                | `UserBeanFunctionalTest` |
+| 11 | SHA-1 per password | CWE-916 |               Alta-FIXED                | `UserBeanFunctionalTest` |
 | 12 | No verifica password attuale | CWE-620 |                  Alta                  | `ProfileAndCartTest` |
 | 13 | No session-timeout in `web.xml` | CWE-613 |                  Alta                  | `AuthenticationTest` |
 | 14 | Quantità negative `AddToCart` | CWE-20 |                  Alta                  | `AddToCartFunctionalTest` |
 | 15 | CVV getter esposto | CWE-200 |                  Alta                  | `PaymentBeanFunctionalTest` |
+| 16 | Connessione JDBC non cifrata (`useSSL=false`, `allowPublicKeyRetrieval=true`) | CWE-319 | Media — documentato | `DaoIntegrationTest` |
 
 **Per il dettaglio completo** di ogni finding (con descrizione, test, scenario, patch), consulta i due file di dettaglio nella prossima sezione.
+*Nota riga 16: la connessione non cifrata è accettabile solo in locale,
+con database su rete Docker interna; in produzione servono TLS con
+certificato (`useSSL=true`) e `allowPublicKeyRetrieval=false`.*
 
 ---
 

@@ -10,13 +10,17 @@ import java.nio.file.Paths;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Test di sicurezza per l'area "DAO Integration".
- * Verifica che i DAO utilizzino correttamente PreparedStatement
- * e che lo schema del database sia coerente con il codice.
+ * Audit statico dell'area DAO: verifica sul codice sorgente che i DAO
+ * utilizzino PreparedStatement (prevenzione SQL injection, OWASP
+ * A03:2021), che lo schema del database sia coerente con il codice
+ * (colonna password dimensionata per hash BCrypt, vincolo UNIQUE su
+ * Email, chiavi primarie) e che la configurazione del connection pool
+ * segua il pattern Singleton.
  *
- * NOTA: i test di integrazione con H2 non sono eseguibili senza
- * modificare ConPool (driver MySQL hardcoded). Si utilizzano
- * quindi tecniche di analisi statica per garantire i controlli.
+ * Questi controlli sono statici per scelta: verificano proprietà del
+ * sorgente e dello schema senza eseguire query. I test di integrazione
+ * DAO con database reale (H2 in modalità MySQL) sono nella suite
+ * funzionale, package security.functional.daointegration.
  *
  * Riferimento: OWASP Testing Guide - OTG-DATA, OWASP A03:2021
  */
@@ -254,14 +258,19 @@ class DaoIntegrationTest {
     }
 
     @Test
-    @DisplayName("ConPool: configurazione di sicurezza (useSSL, serverTimezone)")
-    void testConPoolUrlHasSecurityParams() throws Exception {
+    @DisplayName("FINDING: ConPool usa useSSL=false (connessione JDBC non cifrata)")
+    void testConPoolUrlHasInsecureSslSetting() throws Exception {
         String source = readSource("src/main/java/Model/ConPool.java");
 
         assertThat(source)
-                .as("La URL JDBC deve specificare serverTimezone e useSSL/allowPublicKeyRetrieval")
-                .contains("serverTimezone")
-                .containsPattern("useSSL|allowPublicKeyRetrieval");
+                .as("FINDING (CWE-319, trasmissione in chiaro): la URL JDBC contiene "
+                        + "useSSL=false e allowPublicKeyRetrieval=true, quindi il traffico "
+                        + "app-database non è cifrato. Accettabile solo in locale con "
+                        + "database su rete Docker interna; in produzione servono TLS "
+                        + "(useSSL=true con certificato) e allowPublicKeyRetrieval=false.")
+                .contains("useSSL=false")
+                .contains("allowPublicKeyRetrieval=true")
+                .contains("serverTimezone");
     }
 
     // ==========================================================

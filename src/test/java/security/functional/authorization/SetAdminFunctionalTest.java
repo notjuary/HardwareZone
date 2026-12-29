@@ -57,7 +57,7 @@ class SetAdminFunctionalTest extends BaseFunctionalTest {
 
         SetAdmin servlet = new SetAdmin();
 
-        // FIX: non deve più lanciare NPE
+        // non lancia più NPE
         assertDoesNotThrow(() ->
                 support.invokeDoGet(servlet, support.request, support.response)
         );

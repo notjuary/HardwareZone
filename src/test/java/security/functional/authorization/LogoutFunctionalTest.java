@@ -51,11 +51,11 @@ class LogoutFunctionalTest extends BaseFunctionalTest {
 
         Logout servlet = new Logout();
 
-        // FIX: non deve più lanciare NPE
+        // non lancia NPE
         assertDoesNotThrow(() ->
                 support.invokeDoGet(servlet, support.request, support.response));
 
-        // FIX: la sessione viene invalidata
+        // la sessione viene invalidata
         verify(support.session).invalidate();
     }
     @Test

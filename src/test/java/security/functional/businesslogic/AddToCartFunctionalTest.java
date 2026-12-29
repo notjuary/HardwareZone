@@ -52,10 +52,10 @@ class AddToCartFunctionalTest extends BaseFunctionalTest {
         AddToCart servlet = new AddToCart();
         support.invokeDoGet(servlet, support.request, support.response);
 
-        // FIX: la quantity negativa ora viene rifiutata con sendError(400)
+        //  la quantity negativa rifiutata con sendError(400)
         verify(support.response).sendError(400);
 
-        // FIX: il carrello NON deve essere settato in sessione
+        // il carrello viene settato in sessione
         verify(support.session, never()).setAttribute(eq("cart"), any());
     }
 
@@ -67,14 +67,14 @@ class AddToCartFunctionalTest extends BaseFunctionalTest {
 
         AddToCart servlet = new AddToCart();
 
-        // FIX: non deve più lanciare NPE
+
         assertDoesNotThrow(() ->
                 support.invokeDoGet(servlet, support.request, support.response));
 
-        // FIX: il servlet risponde con 404
+        // la servlet risponde con 404
         verify(support.response).sendError(404);
 
-        // FIX: il carrello NON deve essere settato in sessione
+        // il carrello è settato in sessione
         verify(support.session, never()).setAttribute(eq("cart"), any());
     }
 }

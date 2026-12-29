@@ -16,7 +16,7 @@
         <maven.compiler.source>21</maven.compiler.source>
         <junit.version>5.10.2</junit.version>
 
-        <!-- FIX: Percorso del report per SonarCloud -->
+        <!-- Percorso del report per SonarCloud -->
         <sonar.coverage.jacoco.xmlReportPaths>${project.build.directory}/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 
         <sonar.coverage.exclusions>
@@ -172,7 +172,7 @@
                 </configuration>
             </plugin>
 
-            <!-- FIX: Ripristinato JaCoCo senza esclusioni -->
+
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>

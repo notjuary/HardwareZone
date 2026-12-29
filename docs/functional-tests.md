@@ -601,13 +601,13 @@ I test GDPR sono **integrati** in `ProfileAndCartFunctionalTest`:
 
 ### 12.1 Metriche
 
-| Metrica |    Valore    |
-|:---|:------------:|
-| **Test funzionali totali** |   **~184**   |
-| **Classi di test** |    **40**    |
-| **Success rate** |  **100%**    |
-| **Durata media** | ~3-5 secondi |
-| **Contributo Coverage** |     ~85%     |
+| Metrica |        Valore        |
+|:---|:--------------------:|
+| **Test funzionali totali** |       **179**        |
+| **Classi di test** | **42 (+2 supporto)** |
+| **Success rate** |       **100%**       |
+| **Durata media** |     ~3-5 secondi     |
+| **Contributo Coverage** |         80,0% New Code        |
 
 
 ### 12.2 Copertura per Area OWASP

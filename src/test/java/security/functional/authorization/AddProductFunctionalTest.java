@@ -72,7 +72,7 @@ class AddProductFunctionalTest extends BaseFunctionalTest {
 
         AddProduct servlet = new AddProduct();
 
-        // FIX: non deve più lanciare NPE
+
         assertDoesNotThrow(() ->
                 support.invokeDoGet(servlet, support.request, support.response)
         );
@@ -106,7 +106,7 @@ class AddProductFunctionalTest extends BaseFunctionalTest {
         ServletContext mockContext = mock(ServletContext.class);
         when(mockContext.getRealPath("")).thenReturn(System.getProperty("java.io.tmpdir"));
 
-        // FIX: Usiamo spy() sulla Servlet per forzare getServletContext()
+
         AddProduct servlet = spy(new AddProduct());
         doReturn(mockContext).when(servlet).getServletContext();
 
