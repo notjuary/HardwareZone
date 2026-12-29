@@ -685,26 +685,26 @@ l'Overall Code include l'intero storico del progetto legacy (compresi file JSP, 
 
 ### 7.1 New Code
 
-| Metrica | Prima  |   Intermedio   |   Finale    |
-|:---|:------:|:--------------:|:-----------:|
-| Quality Gate | Failed | Vari tentativi | **PASSED**  |
-| New Issues |   7    |       0        |    **0**    |
-| Coverage | 80.0%  |      ~80%      | **80.0%** |
-| Duplications |  0.0%  |      0.0%      |  **0.13%**  |
-| Security Rating |   C    |       C        |    **C**    |
-| Reliability Rating | **E**  |     E → B      |    **B**    |
-| Maintainability Rating | **A**  |       A        |    **A**    |
+| Metrica | Prima  |   Intermedio   |   Finale   |
+|:---|:------:|:--------------:|:----------:|
+| Quality Gate | Failed | Vari tentativi | **PASSED** |
+| New Issues |   7    |       0        |   **0**    |
+| Coverage | 80.0%  |      ~80%      | **80.0%**  |
+| Duplications |  0.0%  |      0.0%      | **0.13%**  |
+| Security Rating |   C    |       A        |   **A**    |
+| Reliability Rating | **E**  |     E → B      |   **B**    |
+| Maintainability Rating | **A**  |       A        |   **A**    |
 
 
 ### 7.2 Overall Code
 
 | Metrica | Valore Attuale | Rating |
-|:---|:---:|:---:|
-| Security Issues | **103** | **C** |
-| Reliability Issues | **4** | **B** |
-| Maintainability Issues | **54** | **A** |
-| **Coverage** | **11.7%** | — |
-| **Duplications** | **3.5%** | — |
+|:---|:--------------:|:---:|
+| Security Issues |    **103**     | **C** |
+| Reliability Issues |     **4**      | **B** |
+| Maintainability Issues |     **59**     | **A** |
+| **Coverage** |   **11.7%**    | — |
+| **Duplications** |    **3.5%**    | — |
 
 *Nota: la coverage Overall è fisiologicamente bassa (11.7%) perché include l'intero progetto legacy, ma il Quality Gate si concentra sul New Code (80.0%).*
 ---
@@ -801,8 +801,8 @@ SonarCloud è uno dei **tre tool di sicurezza** integrati nella pipeline di Hard
 | **GitGuardian** | Secret storici nei commit (anche dopo `git rm`), token hardcoded |
 
 > **Documentazione di dettaglio:**
-> - Snyk (dipendenze + SAST): [`docs/Snyk/README.md`](./docs/Snyk/README.md)
-> - GitGuardian (secret scanning): [`docs/GitGuardian/README.md`](./docs/GitGuardian/README.md)
+> - Snyk (dipendenze + SAST): [docs/Snyk/README.md](../Snyk/README.md)
+> - GitGuardian (secret scanning): [docs/Git Guardian/README.md](../Git%20Guardian/README.md)
 
 ---
 

@@ -26,9 +26,11 @@ import static org.mockito.Mockito.*;
 /**
  * Test di resilienza delle servlet: simula il fallimento delle API del
  * container (IOException su sendError, forward e getWriter,
- * ServletException su getPart) tramite Mockito, per verificare che i
- * blocchi catch gestiscano l'errore senza propagare eccezioni non gestite.
+ * ServletException su getPart) tramite Mockito, per verificare il
+ * comportamento dei blocchi catch quando il container non è più in
+ * grado di completare la risposta.
  */
+
 public class CoverageBoosterTest {
 
     private HttpServletRequest request;
@@ -146,7 +148,7 @@ public class CoverageBoosterTest {
 
         Login servlet = new Login();
 
-        // FIX: Usiamo service()
+
         assertThrows(Exception.class, () -> servlet.service(request, response));
     }
 

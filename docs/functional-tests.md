@@ -458,7 +458,13 @@ Questi test sono stati progettati specificamente per massimizzare la code covera
 | 5 | `testLoginCatch` | `Login` | Gestione `ServletException` sul `RequestDispatcher` (`include()`) |
 | 6 | `testDataAccessException` | `DataAccessException` | Costruttori della custom exception (messaggio, causa, entrambi) |
 
-Per massimizzare la copertura dei blocchi `catch` nelle Servlet, abbiamo implementato la classe `CoverageBoosterTest`. Utilizzando Mockito (`doThrow`), simuliamo il fallimento dei metodi del container (`response.sendError`, `dispatcher.forward`, `response.getWriter`, `request.getPart`). Questo garantisce che l'applicazione non vada in crash (HTTP 500) in caso di timeout o chiusura prematura della connessione da parte dell'utente.
+Per verificare il comportamento dei blocchi `catch` nelle Servlet quando
+il container fallisce, si è implementato la classe
+`CoverageBoosterTest`. Utilizzando Mockito (`doThrow`), si simula il
+fallimento dei metodi del container (`response.sendError`,
+`dispatcher.forward`, `response.getWriter`, `request.getPart`) e
+documenta come le servlet reagiscono quando la risposta non può
+essere completata.
 
 Il test `testDataAccessException` contribuisce al raggiungimento della soglia dell'80% sul New Code, coprendo i tre costruttori dell'eccezione custom `DataAccessException` (introdotta per sostituire le `RuntimeException` generiche nei DAO, come da regola Sonar S112).
 

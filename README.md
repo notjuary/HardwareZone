@@ -449,18 +449,18 @@ Snyk è configurato in 3 job:
 
 **Finding principali:**
 
-| Finding | Severità |             Stato              |
-|:---|:--------:|:------------------------------:|
-| SHA-1 weak hash in `UserBean.java` |   High   |         FIXED (BCrypt)         |
+| Finding                                        | Severità |             Stato              |
+|:-----------------------------------------------|:--------:|:------------------------------:|
+| SHA-1 weak hash in `UserBean.java`             |   High   |         FIXED (BCrypt)         |
 | SQL Injection (fixato con `PreparedStatement`) |   High   |             FIXED              |
-|riga org.json CVE-2026-59171|High| FIXED (con upgrade a 20260719) |
-| Hardcoded passwords nei test |   Low    |          Documentato           |
-| CVV getter esposto |   Low    |          Documentato           |
-| SELECT * (fixato) |    -     |             FIXED              |
+| org.json CVE-2026-59171                        |High| FIXED (con upgrade a 20260719) |
+| Hardcoded passwords nei test                   |   Low    |          Documentato           |
+| CVV getter esposto                             |   Low    |          Documentato           |
+| SELECT * (fixato)                              |    -     |             FIXED              |
 
 ### 4.5 Report GitGuardian
 
-**File di report completo:** [`docs/Git%20Guardian/README.md`](docs/Git Guardian/README.md)
+**File di report completo:** [docs/Git Guardian/README.md](docs/Git%20Guardian/README.md)
 
 GitGuardian scansiona i commit per rilevare **secret hardcoded** (API key, token, password).
 
@@ -484,12 +484,12 @@ docker pull francescobarlotti/hardwarezone:latest
 - `sha-<commit>` - build specifica
 - `1.0.0`, `1.0` - release semantiche (quando pushi un tag `v*`)
 
-**Base image:** `tomcat:10.1-jre17-temurin-jammy; docker-compose.yml` → `docker-compose.yaml`  
+**Base image:** `docker-compose.yaml`  
 
 
 ### 5.2 Docker compose
 
-Il file `docker-compose.yml` orchestra l'applicazione e un database MySQL 8:
+Il file `docker-compose.yaml` orchestra l'applicazione e un database MySQL 8:
 
 ```yaml
 services:
