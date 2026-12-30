@@ -42,20 +42,6 @@ public abstract class BaseFunctionalTest {
         ConPool.clearTestDataSource();
     }
 
-    /**
-     * UDF (User Defined Function) registrata come SHA1 in H2.
-     * Chiamata dall'alias SQL quando UserDAO usa SHA1(?).
-     */
-    public static String sha1(String input) throws Exception {
-        if (input == null) return null;
-        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-1");
-        byte[] digest = md.digest(input.getBytes("UTF-8"));
-        StringBuilder sb = new StringBuilder();
-        for (byte b : digest) {
-            sb.append(String.format("%02x", b));
-        }
-        return sb.toString();
-    }
 
     private static void createSchema() throws Exception {
         try (Connection con = h2DataSource.getConnection();
@@ -67,8 +53,7 @@ public abstract class BaseFunctionalTest {
             st.execute("DROP TABLE IF EXISTS Ordine");
             st.execute("DROP TABLE IF EXISTS Prodotto");
             st.execute("DROP TABLE IF EXISTS Categoria");
-            // Registra SHA1 come alias che chiama il metodo Java
-            st.execute("CREATE ALIAS IF NOT EXISTS SHA1 FOR \"security.functional.BaseFunctionalTest.sha1\"");
+
             st.execute("DROP TABLE IF EXISTS Utente");
 
             st.execute("CREATE TABLE Utente (" +
@@ -152,10 +137,5 @@ public abstract class BaseFunctionalTest {
         executeSql("TRUNCATE TABLE Utente RESTART IDENTITY");
         executeSql("SET REFERENTIAL_INTEGRITY TRUE");
     }
-
-    /**
-     * UDF (User Defined Function) registrata come SHA1 in H2.
-     * Chiamata dall'alias SQL quando UserDAO usa SHA1(?).
-     */
 
 }

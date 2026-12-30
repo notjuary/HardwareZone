@@ -304,20 +304,29 @@ La directory segue la separazione tra **pagine pubbliche** e **pagine protette**
 
 **`test/java/security/` - Suite di test**
 
-La suite è organizzata specularmente al codice di produzione, con **due strategie complementari**:
+La suite è organizzata per strategia e area OWASP, con due approcci
+complementari:
 
 | Directory | Tipo | Approccio |
 |:---|:---|:---|
-| **`audit/`** | **SAST manuale** (analisi statica) | Legge il sorgente come testo con `Files.readAllBytes` e verifica la presenza/assenza di pattern (`source.contains(...)`) |
-| **`functional/`** | **Test funzionali** (esecuzione codice) | Esegue i Servlet e i DAO con Mockito (Servlet API) e H2 in-memory (database reale) |
+| audit/ | Audit statico | Legge il sorgente come testo con Files.readAllBytes e verifica la presenza/assenza di pattern (source.contains(...)) |
+| functional/ | Test funzionali | Esegue Servlet e DAO con Mockito (Servlet API) e H2 in-memory (database reale) |
 
-Entrambe le directory sono ulteriormente suddivise per **area OWASP** (`authorization`, `businesslogic`, `daointegration`, `dataprotection`, `inputvalidation`), così è immediato capire quale area di sicurezza copre ogni test.
+Entrambe le directory sono ulteriormente suddivise per area OWASP
+(authorization, businesslogic, daointegration, dataprotection,
+inputvalidation), così è immediato capire quale area di sicurezza
+copre ogni test.
 
-**Classi di supporto:**
+Classi di supporto:
 
-- **`BaseFunctionalTest`** - Classe astratta che configura H2 in-memory con lo schema completo, registra l'alias `SHA1()` per compatibilità con MySQL, e fornisce i metodi `cleanDatabase()` e `executeSql()`.
-- **`ServletTestSupport`** - Fornisce mock preconfigurati di `HttpServletRequest`, `HttpServletResponse`, `HttpSession`, `RequestDispatcher`, oltre ai metodi helper `invokeDoGet()`, `invokeDoPost()`, `createAdminUser()`, `createNormalUser()`.
-
+- `BaseFunctionalTest`: classe astratta che configura H2 in-memory con
+  uno schema di test derivato da quello di produzione e fornisce i
+  metodi `cleanDatabase()` e `executeSql()`. L'hashing delle password nei
+  test usa `BCrypt`, come in produzione.
+- `ServletTestSupport`: fornisce mock preconfigurati di
+  `HttpServletRequest`, `HttpServletResponse`, `HttpSession`,
+  `RequestDispatcher`, oltre ai metodi helper `invokeDoGet()`,
+  `invokeDoPost()`, `createAdminUser()`, `createNormalUser()`.
 ---
 
 ## 3. API Reference
@@ -355,8 +364,8 @@ Elenco delle Servlet principali:
 
 Il progetto adotta una strategia di test **a più livelli**:
 
-- **Test di audit statico** (SAST manuale): analizzano il codice sorgente come testo per documentare pattern di sicurezza (SQL Injection, NPE, CSRF, privilege escalation).
-- **Test funzionali**: eseguono il codice di produzione con Mockito (Servlet API) e H2 (database in-memory), verificando il comportamento a runtime.
+- **Test di audit statico**: analizzano il codice sorgente come testo per documentare pattern di sicurezza e finding (SQL Injection, NPE, CSRF, privilege escalation).
+- **H2 in-memory** (modalità MySQL) per testare i DAO contro un database embedded, con schema di test derivato da quello di produzione.
 - **Tool automatici**: SonarCloud (qualità + coverage), Snyk (SAST + SCA), GitGuardian (secret scanning).
 
 ### 4.1 Test di audit statico
@@ -395,7 +404,9 @@ I test funzionali sono **179 (170 @Test + 3 parametrizzati, 9 casi)** e utilizza
 | Input Validation        |  2   |  7   |
 | Coverage                |  1   |  6   |
 
-**Coverage sul New Code:** **≥ 80%** (sopra la soglia dell'80%).
+**Coverage SonarCloud:** **80,0% sul New Code** (8 righe da coprire,
+soglia del Quality Gate) e **11,7% sull'Overall Code**, con esclusioni
+di coverage su Controller, DAO e Bean dichiarate nel pom.xml.
 
 ## 4.3 Report SonarCloud
 
