@@ -12,6 +12,8 @@ import java.io.StringWriter;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
+import java.lang.reflect.InvocationTargetException;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Test funzionali di sicurezza per FilterProduct.
@@ -70,28 +72,28 @@ class FilterProductFunctionalTest extends BaseFunctionalTest {
     }
 
     @Test
-    @DisplayName("SECURITY: FilterProduct con min non numerico causa eccezione (finding)")
+    @DisplayName("FINDING: FilterProduct con min non numerico propaga NumberFormatException")
     void testMinNonNumerico() {
         when(support.request.getParameter("min")).thenReturn("abc");
         when(support.request.getParameter("max")).thenReturn("500");
         when(support.request.getParameter("category")).thenReturn("all");
 
         FilterProduct servlet = new FilterProduct();
-        assertThrows(Exception.class, () ->
-                        support.invokeDoGet(servlet, support.request, support.response),
-                "NumberFormatException atteso");
+        InvocationTargetException ex = assertThrows(InvocationTargetException.class, () ->
+                support.invokeDoPost(servlet, support.request, support.response));
+        assertThat(ex.getCause()).isInstanceOf(NumberFormatException.class);
     }
 
     @Test
-    @DisplayName("SECURITY: FilterProduct con category null causa NPE (finding)")
+    @DisplayName("FINDING: FilterProduct con category null propaga NullPointerException")
     void testCategoryNull() {
         when(support.request.getParameter("min")).thenReturn("0");
         when(support.request.getParameter("max")).thenReturn("500");
         when(support.request.getParameter("category")).thenReturn(null);
 
         FilterProduct servlet = new FilterProduct();
-        assertThrows(Exception.class, () ->
-                        support.invokeDoPost(servlet, support.request, support.response),
-                "NPE atteso per category null");
+        InvocationTargetException ex = assertThrows(InvocationTargetException.class, () ->
+                support.invokeDoPost(servlet, support.request, support.response));
+        assertThat(ex.getCause()).isInstanceOf(NullPointerException.class);
     }
 }

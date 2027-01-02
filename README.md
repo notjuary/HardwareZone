@@ -250,7 +250,7 @@ HardwareZone/src/
             │   ├── dataprotection/   # ~14 test
             │   └── inputvalidation/  # ~11 test
             │
-            └── (audit + functional = 460 esecuzioni su 57 classi di test)
+            └── (audit + functional = 461 esecuzioni su 57 classi di test)
 ```
 
 ### Ruolo delle directory
@@ -387,7 +387,7 @@ I test di audit sono **281** e coprono:
 
 **File di report completo:** [`docs/functional-tests.md`](docs/functional-tests.md)
 
-I test funzionali sono **179 (170 @Test + 3 parametrizzati, 9 casi)** e utilizzano:
+I test funzionali sono **180 (170 @Test + 3 parametrizzati, 9 casi)** e utilizzano:
 
 - **Mockito** per simulare `HttpServletRequest`, `HttpServletResponse`, `HttpSession`, `RequestDispatcher`.
 - **H2 in-memory** (modalità MySQL) per testare i DAO contro un database reale.
@@ -619,7 +619,7 @@ Push / PR
 
 | Job | Workflow | Dipende da           | Descrizione                             |
 |:---|:---|:---------------------|:----------------------------------------|
-| **Test** | `test.yml` | -                    | Esegue `mvn -B clean verify` (460 test) |
+| **Test** | `test.yml` | -                    | Esegue `mvn -B clean verify` (461 test) |
 | **Snyk** | `snyk.yml` | -                    | SCA, SAST e Container scan              |
 | **GitGuardian** | `gitguardian.yml` | -                    | Secret scanning                         |
 | **SonarCloud** | `sonar.yml` | `test`               | Analisi qualità + coverage              |

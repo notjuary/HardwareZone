@@ -65,20 +65,16 @@ class CartManagementTest {
     }
 
     @Test
-    @DisplayName("FINDING: AddToCart non gestisce productId inesistente (NPE)")
-    void testDocumentNullProductInAddToCart() throws Exception {
+    @DisplayName("REGRESSION: AddToCart gestisce productId inesistente con 404")
+    void testAddToCartNullCheckPresente() throws Exception {
         String source = readSource("src/main/java/Controller/AddToCart.java");
 
-        boolean unsafe =
-                source.contains("ProductBean productBean = service.doRetrieveById(productId)") &&
-                        source.contains("productBean.getQuantity()") &&
-                        !source.contains("productBean != null");
-
-        assertThat(unsafe)
-                .as("FINDING: AddToCart chiama productBean.getQuantity() senza verificare "
-                        + "che productBean != null. Se un utente invia un productId "
-                        + "inesistente, si verifica NPE (CWE-476).")
-                .isTrue();
+        assertThat(source)
+                .as("REGRESSION: AddToCart verifica productBean == null e risponde "
+                        + "404 se il productId non esiste, senza NPE (CWE-476 corretta).")
+                .contains("ProductBean productBean = service.doRetrieveById(productId)")
+                .contains("if (productBean == null)")
+                .contains("response.sendError(404)");
     }
 
     @Test

@@ -86,4 +86,23 @@ class OrderInfoFunctionalTest extends BaseFunctionalTest {
                 "Atteso NPE: user.isAdmin() senza null check");
 
     }
+
+    @Test
+    @DisplayName("SECURITY: utente non vede ordine di un altro utente (IDOR)")
+    void testIdorOrdineAltrui() throws Exception {
+        executeSql("INSERT INTO Utente (Nome, Cognome, Email, Accesso, Stato, Amministratore) " +
+                "VALUES ('Altro','Test','altro@test.com','hash','true','false')");
+        executeSql("INSERT INTO Ordine (Utente, Totale) VALUES (3, 999.00)");
+
+        when(support.session.getAttribute("user")).thenReturn(support.createNormalUser());
+        when(support.request.getParameter("id")).thenReturn("3");
+
+        OrderInfo servlet = new OrderInfo();
+        support.invokeDoGet(servlet, support.request, support.response);
+
+        verify(support.request, never()).setAttribute(eq("userOrder"), any());
+        // Bug logico noto: l'else nel ciclo imposta il messaggio una volta
+        // per ogni ordine proprio non corrispondente (qui 2 ordini, 2 chiamate)
+        verify(support.request, times(2)).setAttribute(eq("msg"), eq("Ordine non disponibile"));
+    }
 }

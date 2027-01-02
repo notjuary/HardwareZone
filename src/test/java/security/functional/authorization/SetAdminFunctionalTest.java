@@ -2,12 +2,15 @@ package security.functional.authorization;
 
 
 import Controller.SetAdmin;
+import Model.UserBean;
+import Model.UserDAO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import security.functional.BaseFunctionalTest;
 import security.functional.ServletTestSupport;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.mockito.Mockito.*;
 
@@ -75,6 +78,8 @@ class SetAdminFunctionalTest extends BaseFunctionalTest {
         SetAdmin servlet = new SetAdmin();
         support.invokeDoGet(servlet, support.request, support.response);
 
+        UserBean promosso = new UserDAO().doRetrieveById(2);
+        assertThat(promosso.isAdmin()).isEqualTo("true");
         verify(support.request).getRequestDispatcher("/WEB-INF/error.jsp");
     }
 

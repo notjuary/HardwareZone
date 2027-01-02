@@ -4,9 +4,13 @@ import Controller.Orders;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import security.functional.BaseFunctionalTest;
 import security.functional.ServletTestSupport;
 
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -50,7 +54,9 @@ class OrdersFunctionalTest extends BaseFunctionalTest {
         Orders servlet = new Orders();
         support.invokeDoGet(servlet, support.request, support.response);
 
-        verify(support.request).setAttribute(eq("orders"), any());
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+        verify(support.request).setAttribute(eq("orders"), captor.capture());
+        assertThat(captor.getValue()).hasSize(2);
         verify(support.request).getRequestDispatcher("/WEB-INF/results/orders.jsp");
     }
 
@@ -62,7 +68,9 @@ class OrdersFunctionalTest extends BaseFunctionalTest {
         Orders servlet = new Orders();
         support.invokeDoGet(servlet, support.request, support.response);
 
-        verify(support.request).setAttribute(eq("orders"), any());
+        ArgumentCaptor<List> captor = ArgumentCaptor.forClass(List.class);
+        verify(support.request).setAttribute(eq("orders"), captor.capture());
+        assertThat(captor.getValue()).hasSize(1);
         verify(support.request).getRequestDispatcher("/WEB-INF/user/orders.jsp");
         verify(support.request, never()).getRequestDispatcher("/WEB-INF/results/orders.jsp");
     }

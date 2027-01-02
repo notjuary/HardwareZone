@@ -208,18 +208,18 @@ jobs:
 ## 3. Suite di test OWASP
 
 | Area OWASP                      | Classi audit | Test audit | Classi funzionali | Test funzionali |
-|:--------------------------------|:---:|:---:|:---:|:---:|
-| A01 - Broken Access Control     | 4 | 80 | 13 | 70 |
-| A02 - Cryptographic Failures    | 3 | 40 | 2 | 12 |
-| A03 - Injection / Input Validation | 2 | 54 | 2 | 7 |
-| A04 - Insecure Design / Business Logic | 4 | 74 | 14 | 41 |
-| A05 - Security Misconfiguration | 1 | 18 | - | - |
-| A07 - Authentication Failures   | 1 | 15 | 3 | 13 |
-| DAO Integration                 | - | - | 7 | 30 |
-| Coverage (catch servlet)        | - | - | 1 | 6 |
-| **TOTALE**                      | **15** | **281** | **42** | **179** |
+|:--------------------------------|:---:|:---:|:---:|:---------------:|
+| A01 - Broken Access Control     | 4 | 80 | 13 |       70        |
+| A02 - Cryptographic Failures    | 3 | 40 | 2 |       12        |
+| A03 - Injection / Input Validation | 2 | 54 | 2 |        7        |
+| A04 - Insecure Design / Business Logic | 4 | 74 | 14 |       41        |
+| A05 - Security Misconfiguration | 1 | 18 | - |        -        |
+| A07 - Authentication Failures   | 1 | 15 | 3 |       13        |
+| DAO Integration                 | - | - | 7 |       30        |
+| Coverage (catch servlet)        | - | - | 1 |        6        |
+| **TOTALE**                      | **15** | **281** | **42** |     **180**     |
 
-**Totale complessivo:** 57 classi di test (+2 di supporto), **460 esecuzioni** (444 `@Test` + 5 parametrizzati, 16 casi).
+**Totale complessivo:** 57 classi di test (+2 di supporto), **461 esecuzioni** (444 `@Test` + 5 parametrizzati, 16 casi).
 
 >  **Documentazione dettagliata:**
 > - Test di audit statico: [docs/audit-tests.md](../audit-tests.md)

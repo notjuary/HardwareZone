@@ -20,7 +20,7 @@
 
 ## 1. Panoramica
 
-La suite di test di sicurezza di **HardwareZone** è composta da **460 esecuzioni (444 @Test + 5 parametrizzati, 16 casi)** distribuiti su **2 categorie complementari** e **5 aree OWASP** (come da OWASP Testing Guide v4.2).
+La suite di test di sicurezza di **HardwareZone** è composta da **461 esecuzioni (444 @Test + 5 parametrizzati, 16 casi)** distribuiti su **2 categorie complementari** e **5 aree OWASP** (come da OWASP Testing Guide v4.2).
 
 | Categoria                        | Approccio | Contributo Coverage |
 |:---------------------------------|:---|:-------------------:|
@@ -123,9 +123,9 @@ Questa convenzione permette di distinguere i due approcci già dal nome.
 
 | Metrica |         Valore         |
 |:---|:----------------------:|
-| **Test totali** |        **460**         |
+| **Test totali** |        **461**         |
 | Test di audit statico |          281           |
-| Test funzionali |          179           |
+| Test funzionali |          180           |
 | Classi di test |   57(+2 di supporto)   |
 | **Coverage SonarCloud** | **> 80.0%** (New Code) |
 | Quality Gate SonarCloud |       **Passed**       |
@@ -147,7 +147,7 @@ Questa convenzione permette di distinguere i due approcci già dal nome.
 | **A07** - Authentication Failures   |     15     |       13        |   28   |
 | **DAO Integration**                 |     -      |       30        |   30   |
 | **Coverage (catch servlet)**        |     -      |        6        |    6   |
-| **TOTALE**                          |  **281**   |     **179**     | **460** |
+| **TOTALE**                          |  **281**   |     **180**     | **460** |
 
 ---
 

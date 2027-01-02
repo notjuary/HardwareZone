@@ -12,6 +12,8 @@ import java.io.StringWriter;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
+import java.lang.reflect.InvocationTargetException;
+import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Test funzionali di sicurezza per SearchProduct.
@@ -47,14 +49,14 @@ class SearchProductFunctionalTest extends BaseFunctionalTest {
     }
 
     @Test
-    @DisplayName("SECURITY: SearchProduct con query null causa NPE (finding)")
+    @DisplayName("FINDING: SearchProduct con query null propaga NullPointerException")
     void testQueryNull() {
         when(support.request.getParameter("searchQuery")).thenReturn(null);
 
         SearchProduct servlet = new SearchProduct();
-        assertThrows(Exception.class, () ->
-                        support.invokeDoGet(servlet, support.request, support.response),
-                "NPE atteso (finding documentato)");
+        InvocationTargetException ex = assertThrows(InvocationTargetException.class, () ->
+                support.invokeDoPost(servlet, support.request, support.response));
+        assertThat(ex.getCause()).isInstanceOf(NullPointerException.class);
     }
 
     @Test

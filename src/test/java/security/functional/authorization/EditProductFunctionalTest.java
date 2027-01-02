@@ -41,7 +41,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
     @Test
     @DisplayName("SECURITY: EditProduct richiede admin")
     void testAdminRichiesto() throws Exception {
-        // Uso un utente normale per verificare che venga respinto
+
         when(support.session.getAttribute("user")).thenReturn(support.createNormalUser());
 
         EditProduct servlet = new EditProduct();
@@ -63,7 +63,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
                 support.invokeDoPost(servlet, support.request, support.response)
         );
 
-        // Deve reindirizzare alla index.jsp
+
         verify(support.request).getRequestDispatcher("index.jsp");
     }
 
@@ -90,15 +90,16 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         verify(support.request).getRequestDispatcher("/WEB-INF/error.jsp");
     }
 
+    // ServletContext mockato: part.write() scrive nella directory temporanea
     @Test
-    @DisplayName("Coverage: EditProduct modifica prodotto e carica immagine correttamente")
+    @DisplayName("EditProduct modifica prodotto e carica immagine correttamente")
     void testEditProductUploadSuccess() throws Exception {
-        // 1. Setup utente Admin
+
         UserBean admin = new UserBean();
         admin.setAdmin("true");
         when(support.session.getAttribute("user")).thenReturn(admin);
 
-        // 2. Mock dei parametri validi (ID = 1, che abbiamo inserito nel setUp)
+
         when(support.request.getParameter("id")).thenReturn("1");
         when(support.request.getParameter("name")).thenReturn("CPU Modificata");
         when(support.request.getParameter("description")).thenReturn("Nuova Descrizione");
@@ -107,12 +108,12 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         when(support.request.getParameter("sales")).thenReturn("10");
         when(support.request.getParameter("category")).thenReturn("CPU");
 
-        // 3. Mock del File Upload (Part)
+
         Part mockPart = mock(Part.class);
         when(mockPart.getSubmittedFileName()).thenReturn("nuova_immagine.jpg");
         when(support.request.getPart("image")).thenReturn(mockPart);
 
-        // 4. Mock del ServletContext per far funzionare part.write()
+
         ServletContext mockContext = mock(ServletContext.class);
         when(mockContext.getRealPath("")).thenReturn(System.getProperty("java.io.tmpdir"));
 
@@ -120,10 +121,10 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         EditProduct servlet = spy(new EditProduct());
         doReturn(mockContext).when(servlet).getServletContext();
 
-        // 5. Esecuzione
+
         support.invokeDoPost(servlet, support.request, support.response);
 
-        // 6. Verifica che il file sia stato scritto
+
         verify(mockPart).write(anyString());
 
         // Verifica che il prodotto sia stato salvato (usando il DB H2)
@@ -133,12 +134,12 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         assertThat(modifiedProduct.getPrice()).isEqualTo(299.99);
         assertThat(modifiedProduct.getImage()).contains("nuova_immagine.jpg");
 
-        // Verifica che ci sia il redirect finale
+
         verify(support.response).sendRedirect("products-servlet");
     }
 
     @Test
-    @DisplayName("Coverage: EditProduct gestisce errore su getPart (ServletException)")
+    @DisplayName("EditProduct gestisce errore su getPart (ServletException)")
     void testEditProductGetPartException() throws Exception {
         UserBean admin = new UserBean();
         admin.setAdmin("true");
@@ -151,7 +152,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         when(support.request.getParameter("sales")).thenReturn("0");
         when(support.request.getParameter("category")).thenReturn("CPU");
 
-        // Forziamo l'eccezione su getPart
+        // Forza l'eccezione su getPart
         when(support.request.getPart("image")).thenThrow(new ServletException("Errore"));
 
         EditProduct servlet = new EditProduct();
@@ -161,7 +162,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
     }
 
     @Test
-    @DisplayName("Coverage: EditProduct mantiene immagine se nessun file caricato")
+    @DisplayName("EditProduct mantiene immagine se nessun file caricato")
     void testEditProductNoImageUpload() throws Exception {
         UserBean admin = new UserBean();
         admin.setAdmin("true");
@@ -175,7 +176,7 @@ class EditProductFunctionalTest extends BaseFunctionalTest {
         when(support.request.getParameter("sales")).thenReturn("0");
         when(support.request.getParameter("category")).thenReturn("CPU");
 
-        // Simula il caso in cui non viene caricato alcun file
+
         Part mockPart = mock(Part.class);
         when(mockPart.getSubmittedFileName()).thenReturn(""); // Stringa vuota
         when(support.request.getPart("image")).thenReturn(mockPart);
